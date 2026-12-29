@@ -2,6 +2,8 @@
 
 **By Peter Thompson**
 
+**[Open the Revenue Plan Builder](https://pct1992-revenue-plan-builder.share.connect.posit.cloud/)** to change the assumptions and see a new plan. It runs in your browser with nothing to install and no login. If nobody has used it for a while, it may need a moment to start.
+
 Next year's revenue plan comes to £9.35 million, 0.5% above last year. Existing customers bring in 68% of it. Growing 10% instead would take £883,000 more, or about 1,025 extra new customers on top of last year's 1,587.
 
 This project builds a revenue plan from the customer up, using two years of real orders from a UK online gift seller. It uses PostgreSQL, R, and Shiny. The plan covers December 2011 to November 2012.
