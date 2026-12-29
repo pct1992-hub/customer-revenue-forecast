@@ -1,0 +1,25 @@
+# Password file. Never commit it.
+.env
+
+# Raw data: download it from UCI (see data/raw/download_note.txt)
+data/raw/*
+!data/raw/download_note.txt
+
+# Keeps the original customer numbers. Rebuilt by sql/26_export_model_data.sql
+data/interim/
+
+# Results that list original customer or order numbers. Rebuilt by sql/10 and sql/16
+outputs/10_reversed_orders.csv
+outputs/16_largest_customers.csv
+
+# Draft screenshots
+screenshots/*_draft.jpg
+
+# Private planning notes
+*Context Brief.md
+
+# Local files
+.Rhistory
+.RData
+.Rproj.user/
+.quarto/

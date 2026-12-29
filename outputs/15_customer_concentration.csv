@@ -1,0 +1,11 @@
+Year,Group,Customers,Revenue,% of Known-Customer Revenue,% of All Revenue
+Year 1,Largest Customer,1,317523,3.9,3.5
+Year 1,Top 10 Customers,10,1333830,16.4,14.5
+Year 1,Top 1% of Customers,43,2301432,28.3,25.1
+Year 1,Top 10% of Customers,427,4824830,59.4,52.6
+Year 1,Top 50% of Customers,2132,7463272,91.9,81.3
+Year 2,Largest Customer,1,266844,3.4,2.9
+Year 2,Top 10 Customers,10,1321366,16.7,14.2
+Year 2,Top 1% of Customers,44,2383255,30.2,25.6
+Year 2,Top 10% of Customers,432,4735480,59.9,50.9
+Year 2,Top 50% of Customers,2160,7263321,91.9,78.1

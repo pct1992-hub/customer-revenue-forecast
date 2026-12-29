@@ -1,0 +1,4 @@
+Group,Year 1 Customers,Year 1 Revenue,% of Known-Customer Revenue,Customer Retention (%),Gross Revenue Retention (%),Net Revenue Retention (%)
+Large Account,834,5445623,67.1,90.9,68.0,81.9
+Small Account,3402,2674333,32.9,57.2,49.7,77.4
+All Known Customers,4236,8119955,100.0,63.9,61.9,80.5

@@ -1,0 +1,151 @@
+type,country,size_group,customers,amount
+Lost,United Kingdom,Small Account,1360,-688931.75
+Spent More,Iceland,Small Account,1,3473.65
+Spent More,Finland,Small Account,2,3769.8
+Spent Less,Italy,Small Account,4,-3978.84
+New,Norway,Small Account,6,9099.89
+Lost,Unspecified,Small Account,2,-512.88
+Spent More,Norway,Small Account,2,8240.52
+Spent Less,Bahrain,Small Account,2,-257.57
+New,Spain,Small Account,12,7450.42
+Spent Less,Portugal,Small Account,7,-2272.81
+Spent Less,Switzerland,Small Account,6,-7359.58
+Spent Less,Austria,Small Account,5,-4342.03
+Spent More,Cyprus,Large Account,1,3867.42
+Spent More,Austria,Small Account,1,991.23
+Spent Less,Belgium,Small Account,3,-928.51
+New,Belgium,Large Account,4,8480.6
+New,Unspecified,Small Account,2,1098.43
+New,Belgium,Small Account,7,5772.55
+New,Cyprus,Small Account,2,921.08
+Lost,Cyprus,Small Account,3,-2522.42
+Lost,Austria,Small Account,2,-2159.3
+Spent More,Cyprus,Small Account,1,2891.07
+New,Denmark,Small Account,2,2276.52
+New,Finland,Small Account,5,4840.98
+Lost,Switzerland,Small Account,1,-383.15
+Spent More,Switzerland,Small Account,5,9397.69
+Spent More,Belgium,Small Account,8,6852.74
+Spent Less,Belgium,Large Account,1,-2323.88
+New,Switzerland,Small Account,7,7139.63
+Lost,Belgium,Small Account,4,-2873.77
+New,Australia,Small Account,1,401.9
+Lost,Australia,Small Account,6,-2566.73
+Spent More,Australia,Small Account,5,3344.6
+Spent Less,Cyprus,Large Account,1,-1826.04
+Lost,South Africa,Small Account,1,-931.43
+Spent Less,Denmark,Small Account,3,-856.94
+Spent More,Denmark,Small Account,1,489.29
+Spent More,France,Small Account,14,15414.31
+New,Austria,Small Account,3,2307.38
+Spent More,Australia,Large Account,2,106760.96
+Lost,Spain,Small Account,7,-3387.59
+Spent More,Spain,Small Account,6,7519
+Spent Less,Australia,Large Account,1,-2272.23
+Spent Less,Germany,Small Account,16,-12495.56
+New,Germany,Small Account,36,35593.02
+New,Finland,Large Account,1,6366
+Spent More,Denmark,Large Account,2,2718.64
+New,Norway,Large Account,2,8444.78
+Spent Less,France,Large Account,5,-11308.45
+New,France,Small Account,44,28553.99
+Lost,Norway,Small Account,2,-2358.65
+Spent Less,Spain,Small Account,4,-4635.88
+New,South Africa,Small Account,1,1002.31
+Spent Less,Spain,Large Account,2,-2403.42
+Lost,United States,Small Account,3,-596.07
+Lost,Thailand,Small Account,1,-3070.54
+Spent Less,Germany,Large Account,14,-37217.42
+Spent More,Germany,Large Account,7,9393.9
+Spent More,Germany,Small Account,15,17595.7
+Lost,Sweden,Large Account,1,-21941.72
+Spent Less,Sweden,Small Account,2,-625.24
+Spent More,Spain,Large Account,2,6126.48
+Lost,Sweden,Small Account,10,-7022.47
+Spent More,France,Large Account,10,32312.12
+Lost,Germany,Small Account,12,-9054.7
+New,Spain,Large Account,2,6063
+Lost,Italy,Small Account,3,-1816.54
+Lost,Greece,Small Account,1,-3065.77
+New,Israel,Small Account,2,5011.84
+Spent More,Italy,Small Account,3,1517.14
+New,Italy,Small Account,5,3536.65
+New,Germany,Large Account,5,15922.03
+Spent Less,France,Small Account,10,-4594.93
+Lost,France,Small Account,6,-2333.38
+Lost,United States,Large Account,1,-1570.68
+New,Saudi Arabia,Small Account,1,131.17
+Spent More,Poland,Small Account,1,610.09
+Spent Less,Finland,Small Account,2,-1466.86
+Spent More,Italy,Large Account,1,1553.93
+New,United States,Small Account,2,731.69
+New,Italy,Large Account,1,1705.99
+Spent Less,Finland,Large Account,1,-2331.27
+Spent More,Sweden,Small Account,1,341.89
+New,Sweden,Small Account,3,1158.78
+Spent More,Israel,Small Account,1,258.87
+Lost,Israel,Small Account,1,-1475.86
+New,France,Large Account,3,6280.62
+Spent Less,Sweden,Large Account,1,-150.31
+Lost,Finland,Small Account,1,-731.91
+Spent More,Greece,Small Account,1,603.05
+Spent Less,United States,Small Account,1,-1558.07
+Spent Less,United Arab Emirates,Small Account,1,-470.15
+Lost,United Arab Emirates,Small Account,2,-1664.56
+Spent More,Singapore,Large Account,1,5082.62
+Spent Less,United Kingdom,Large Account,484,-1311467.77
+Spent More,United Kingdom,Small Account,797,647805.93
+Spent More,United Kingdom,Large Account,205,550027.89
+New,Poland,Small Account,4,1677.46
+Lost,Brazil,Small Account,1,-268.27
+New,Japan,Large Account,1,21140.94
+New,Japan,Small Account,4,3846.54
+Spent More,Japan,Small Account,2,7255.15
+New,Portugal,Large Account,1,4184.2
+Spent Less,Portugal,Large Account,2,-4427.47
+Spent Less,Netherlands,Large Account,2,-3151.12
+Lost,Netherlands,Small Account,12,-9666.42
+New,Portugal,Small Account,5,3344.24
+New,Lebanon,Small Account,1,1693.88
+Spent More,Portugal,Small Account,4,4579.52
+Lost,Korea,Small Account,2,-949.82
+New,Brazil,Small Account,1,1143.6
+Spent Less,Japan,Small Account,1,-278.55
+Lost,Portugal,Small Account,3,-734.25
+Spent More,Netherlands,Small Account,3,1085.69
+Spent Less,Netherlands,Small Account,3,-528.5
+Spent More,Poland,Large Account,1,1578.8
+New,Czech Republic,Small Account,1,671.72
+Lost,Japan,Small Account,2,-754.34
+Lost,Netherlands,Large Account,1,-1230.95
+Spent Less,United Kingdom,Small Account,994,-538761.27
+New,United Kingdom,Small Account,1294,737861.99
+New,United Kingdom,Large Account,107,411785.55
+Credits Only,United Kingdom,None,23,1403.63
+Lost,United Kingdom,Large Account,72,-213803.81
+New,Switzerland,Large Account,1,3522.88
+Spent More,Switzerland,Large Account,1,598.25
+Spent Less,Cyprus,Small Account,1,-369.6
+Lost,Denmark,Large Account,1,-30375.26
+Spent Less,Ireland,Large Account,3,-80976.63
+Spent Less,Unspecified,Small Account,1,-312.99
+Spent Less,Greece,Large Account,2,-7892.72
+Spent Less,Channel Islands,Large Account,1,-2178.53
+Lost,Channel Islands,Small Account,4,-6603.25
+Spent Less,Channel Islands,Small Account,2,-1618.92
+Spent More,Netherlands,Large Account,1,23593.55
+New,Channel Islands,Small Account,2,2283.91
+Spent More,Channel Islands,Small Account,3,2087.13
+Spent More,Channel Islands,Large Account,1,3856.38
+New,European Community,Small Account,1,1150.75
+Spent Less,Lithuania,Small Account,1,-1570.56
+New,Canada,Small Account,4,3115.44
+Lost,Canada,Small Account,1,-1216.66
+Spent Less,Malta,Small Account,1,-1781.25
+Lost,Nigeria,Small Account,1,-112.57
+Spent Less,Unspecified,Large Account,1,-3541.87
+Spent More,Sweden,Large Account,1,14487.82
+New,Malta,Small Account,1,1105.78
+Spent Less,United Arab Emirates,Large Account,1,-2901.94
+Lost,West Indies,Small Account,1,-536.41
+No Customer Number,All,None,,340487.77

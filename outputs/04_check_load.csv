@@ -1,0 +1,9 @@
+Item,Brief,Loaded,Matches
+Rows in Both Sheets,1067371,1067371,Yes
+First Invoice Date,2009-12-01,2009-12-01,Yes
+Last Invoice Date,2011-12-09,2011-12-09,Yes
+Rows With No Customer Number,243007,243007,Yes
+Exact Duplicate Rows,34335,34335,Yes
+Duplicates: Different Rows Found in Both Sheets,22202,22202,Yes
+Duplicates: Repeats Within the First Sheet,,6865,Not in Brief
+Duplicates: Repeats Within the Second Sheet,,5268,Not in Brief

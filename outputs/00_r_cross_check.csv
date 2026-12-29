@@ -1,0 +1,12 @@
+Figure,R,SQL,Match
+Rows as loaded,1067371,1067371,TRUE
+Revenue as loaded,19287250.568,19287250.57,TRUE
+Final net revenue,18486873.227,18486873.23,TRUE
+"Largest monthly difference, net revenue",0.490000000107102,0,TRUE
+"Largest monthly difference, no customer number",0.490000000005239,0,TRUE
+"Year 1, no customer number",1063226.92,1063227,TRUE
+"Year 2, no customer number",1403714.69,1403715,TRUE
+"Year 1, top 10 customers",1333829.99,1333830,TRUE
+"Year 2, top 10 customers",1321366.13,1321366,TRUE
+"Year 1, top 1%",2301432.313,2301432,TRUE
+"Year 2, top 1%",2383254.93,2383255,TRUE

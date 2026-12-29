@@ -1,0 +1,61 @@
+month,revenue_type,method,amount,lower,upper
+2011-12-01,Existing,Last Year Times Share Kept,508459.17,387513.05,623314
+2012-01-01,Existing,Last Year Times Share Kept,409154.86,304868.56,512343.49
+2012-02-01,Existing,Last Year Times Share Kept,370784.46,280579.62,460531.92
+2012-03-01,Existing,Last Year Times Share Kept,472856.27,357994.05,584019.16
+2012-04-01,Existing,Last Year Times Share Kept,331236.24,249576.49,410145.07
+2012-05-01,Existing,Last Year Times Share Kept,536718.4,408708.55,659652.22
+2012-06-01,Existing,Last Year Times Share Kept,497154.53,371624.94,621925.34
+2012-07-01,Existing,Last Year Times Share Kept,468427.81,352756.13,580074.49
+2012-08-01,Existing,Last Year Times Share Kept,504103.34,376056.42,639645.65
+2012-09-01,Existing,Last Year Times Share Kept,721299.93,540828.97,916017.44
+2012-10-01,Existing,Last Year Times Share Kept,721561.94,552951.54,877605.72
+2012-11-01,Existing,Last Year Times Share Kept,814155.32,622956.09,993846.96
+2011-12-01,Existing,Repeat Last Year,632125.97,481763.49,774915.66
+2012-01-01,Existing,Repeat Last Year,508668.99,379018.31,636955.04
+2012-02-01,Existing,Repeat Last Year,460966.2,348821.85,572541.92
+2012-03-01,Existing,Repeat Last Year,587863.78,445064.92,726063.57
+2012-04-01,Existing,Repeat Last Year,411799.1,310278.17,509900.04
+2012-05-01,Existing,Repeat Last Year,667258.38,508114.14,820092.01
+2012-06-01,Existing,Repeat Last Year,618071.83,462011.1,773189.25
+2012-07-01,Existing,Repeat Last Year,582358.24,438553.03,721159.49
+2012-08-01,Existing,Repeat Last Year,626710.72,467520.39,795219.47
+2012-09-01,Existing,Repeat Last Year,896733.61,672368.71,1138810.06
+2012-10-01,Existing,Repeat Last Year,897059.33,687439.73,1091055.89
+2012-11-01,Existing,Repeat Last Year,1012173.16,774470.7,1235569.18
+2011-12-01,Existing,Lifetime Value,681276.23,519222.48,835168.37
+2012-01-01,Existing,Lifetime Value,548219.98,408488.46,686480.77
+2012-02-01,Existing,Lifetime Value,496808.11,375944.11,617059.28
+2012-03-01,Existing,Lifetime Value,633572.48,479670.45,782517.84
+2012-04-01,Existing,Lifetime Value,443818.09,334403.51,549546.76
+2012-05-01,Existing,Lifetime Value,719140.31,547621.99,883857.36
+2012-06-01,Existing,Lifetime Value,666129.32,497934.26,833307.72
+2012-07-01,Existing,Lifetime Value,627638.86,472652.24,777232.45
+2012-08-01,Existing,Lifetime Value,675439.92,503871.92,857050.88
+2012-09-01,Existing,Lifetime Value,966458.14,724648,1227356.98
+2012-10-01,Existing,Lifetime Value,966809.19,740890.85,1175889.73
+2012-11-01,Existing,Lifetime Value,1090873.57,834688.81,1331639.49
+2011-12-01,New,Last Year's Pattern,26776.27,17501.74,38161.4
+2012-01-01,New,Last Year's Pattern,52170.8,23074.13,100552.61
+2012-02-01,New,Last Year's Pattern,53566.26,37082.98,72116.14
+2012-03-01,New,Last Year's Pattern,88284.84,65478.3,112479.92
+2012-04-01,New,Last Year's Pattern,79468.5,57018.94,104224.81
+2012-05-01,New,Last Year's Pattern,99739.88,73051.46,130459.24
+2012-06-01,New,Last Year's Pattern,91311.57,66231.43,116152.05
+2012-07-01,New,Last Year's Pattern,99512.37,73913.42,125928.44
+2012-08-01,New,Last Year's Pattern,94568.37,70045.6,120393.83
+2012-09-01,New,Last Year's Pattern,181998.84,138452.79,225084.86
+2012-10-01,New,Last Year's Pattern,220094.63,166514.57,277405
+2012-11-01,New,Last Year's Pattern,280919.73,214476.48,352522.98
+2011-12-01,Unidentified,Same Month Last Year Plus Growth,243830.64,177075.46,330387.2
+2012-01-01,Unidentified,Same Month Last Year Plus Growth,124855.52,88562.86,173952.99
+2012-02-01,Unidentified,Same Month Last Year Plus Growth,75956.89,53536.7,106464.33
+2012-03-01,Unidentified,Same Month Last Year Plus Growth,123024.8,87443.25,170686.84
+2012-04-01,Unidentified,Same Month Last Year Plus Growth,70699.98,49760.19,100068.48
+2012-05-01,Unidentified,Same Month Last Year Plus Growth,93601.01,66624.04,130830.14
+2012-06-01,Unidentified,Same Month Last Year Plus Growth,96524.97,67891.68,134282.54
+2012-07-01,Unidentified,Same Month Last Year Plus Growth,112072.6,80278.68,156713.92
+2012-08-01,Unidentified,Same Month Last Year Plus Growth,102782.51,73146.09,143254.95
+2012-09-01,Unidentified,Same Month Last Year Plus Growth,103863.85,73360.54,145123.67
+2012-10-01,Unidentified,Same Month Last Year Plus Growth,116809.63,82405.72,162347.11
+2012-11-01,Unidentified,Same Month Last Year Plus Growth,364286.63,269401.54,483022.48

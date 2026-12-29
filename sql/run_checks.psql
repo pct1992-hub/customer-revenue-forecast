@@ -1,0 +1,63 @@
+-- Runs steps 4 to 26 in order and saves each result to the outputs folder.
+-- Author: Peter Thompson
+-- Use in pgAdmin's PSQL Tool, connected to customer_revenue, from the project folder:
+--   \i sql/run_checks.psql
+-- It reads the original tables but never changes them.
+\set ON_ERROR_STOP on
+\pset format csv
+\pset footer off
+\o outputs/04_check_load.csv
+\i sql/04_check_load.sql
+\o outputs/05_check_sheet_overlap.csv
+\i sql/05_check_sheet_overlap.sql
+\o
+\i sql/06_create_order_lines.sql
+\o outputs/07_non_product_lines.csv
+\i sql/07_check_non_product_lines.sql
+\o outputs/08_prices.csv
+\i sql/08_check_prices.sql
+\o outputs/09_cancellations.csv
+\i sql/09_check_cancellations.sql
+\o
+\i sql/10_find_reversed_orders.sql
+\o outputs/11_repeated_lines.csv
+\i sql/11_check_repeated_lines.sql
+\o
+\i sql/12_create_revenue_lines.sql
+\o outputs/13_revenue_by_month.csv
+\i sql/13_revenue_by_month.sql
+\o outputs/14_revenue_by_year.csv
+\i sql/14_revenue_by_year.sql
+\o outputs/15_customer_concentration.csv
+\i sql/15_customer_concentration.sql
+\o outputs/16_largest_customers.csv
+\i sql/16_largest_customers.sql
+\o outputs/17_unidentified_prices.csv
+\i sql/17_unidentified_prices.sql
+\o outputs/18_unidentified_price_points.csv
+\i sql/18_unidentified_price_points.sql
+\o outputs/19_first_seen_by_month.csv
+\i sql/19_first_seen_by_month.sql
+\o outputs/20_time_since_last_order.csv
+\i sql/20_time_since_last_order.sql
+\o outputs/21_customer_size_groups.csv
+\i sql/21_customer_size_groups.sql
+\o
+\i sql/22_create_customers.sql
+\o outputs/23_cohorts.csv
+\i sql/23_create_cohorts.sql
+\o outputs/24_revenue_bridge.csv
+\i sql/24_revenue_bridge.sql
+\o outputs/25_retention_measures.csv
+\i sql/25_retention_measures.sql
+\o
+\i sql/26_export_model_data.sql
+-- Save the results of the build steps too.
+\o outputs/10_reversed_orders.csv
+SELECT p.reversed_by AS "Reversed By", o.invoice AS "Order", c.invoice AS "Reversal", o.customer_id AS "Customer", o.description AS "Product", o.quantity AS "Units", o.price AS "Price", round(o.amount, 2) AS "Amount", o.invoice_time AS "Ordered", c.invoice_time AS "Reversed" FROM clean.reversed_pairs p JOIN clean.order_lines o ON o.line_id = p.order_line_id JOIN clean.order_lines c ON c.line_id = p.cancel_line_id ORDER BY o.amount DESC, o.line_id;
+\o outputs/12_cleaning_steps.csv
+SELECT step AS "Step", step_name AS "Step Name", rows_removed AS "Rows Removed", revenue_removed AS "Revenue Removed", rows_left AS "Rows Left", revenue_left AS "Revenue Left" FROM clean.cleaning_steps ORDER BY step;
+\o
+\pset format aligned
+\pset footer on
+\echo 'All steps finished.'

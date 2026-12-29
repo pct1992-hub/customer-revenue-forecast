@@ -1,0 +1,9 @@
+Result,Rows,Revenue,Largest Single Line,Rows in December 2009
+"1. Whole Line, Canceled Within 1 Hour",1004,-312630.20,-168469.60,63
+"2. Whole Line, Canceled Within 1 Day",347,-41984.84,-3825.36,8
+"3. Whole Line, Canceled Later",4786,-196170.82,-6539.40,48
+4. Part of a Larger Line,9066,-105181.65,-2432.70,191
+"5. Same Product and Price, but More Units Than One Line",195,-12986.48,-1700.40,4
+6. No Earlier Order Found,2241,-44062.26,-3315.00,660
+7. Cannot Match: No Customer Number,332,-6646.69,-252.00,10
+All Canceled Product Lines,17971,-719662.94,-168469.60,984

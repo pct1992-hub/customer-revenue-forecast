@@ -1,0 +1,13 @@
+Online Retail II
+
+Source: Chen, D. (2012). Online Retail II [Dataset]. UCI Machine Learning Repository.
+https://doi.org/10.24432/C5CG6D
+License: CC BY 4.0
+Downloaded: December 29, 2026
+  https://archive.ics.uci.edu/static/public/502/online+retail+ii.zip
+
+online_retail_ii.zip  One Excel file, online_retail_II.xlsx, with two sheets (Year 2009-2010
+                      and Year 2010-2011).
+                      SHA-256 572e36277c2390fbfde10664750731e0a86f55e33470d91919085f0408e67bfb
+sheet_2009_2010.csv   Made by code/prepare_load_files.R from the first sheet.
+sheet_2010_2011.csv   Made by code/prepare_load_files.R from the second sheet.

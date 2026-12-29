@@ -1,0 +1,6 @@
+Finding,Rows,Units,Revenue,Rows With a Customer,Rows With No Description,Detail
+1. Negative Price: Bad Debt Entries,5,5,-158676.14,0,0,
+"2. Zero Price, Stock Removed (No Customer)",3393,-569314,0.00,0,2633,
+"3. Zero Price, Stock Added or Corrected (No Customer)",2561,236017,0.00,0,1642,
+"4. Zero Price, Free Item Sent to a Customer",70,14753,0.00,70,0,
+5. Extreme Price on a Product,6,99,42498.04,2,0,556444: 60 x 649.50 (usual price 5.95); 507637: 1 x 1157.15 (usual price 0.42); 502451: 1 x 867.79 (usual price 0.42); 556446: 1 x 649.50 (usual price 5.95); 495804: 35 x 12.72 (usual price 0.42); 506571: 1 x 408.40 (usual price 0.42)

@@ -1,0 +1,9 @@
+Step,Name,Customers,Amount
+1,Year 1 Revenue,,9181369
+2,Lost Customers,1531,-1027224
+3,Customers Who Spent Less,1592,-2067436
+4,Customers Who Spent More,1113,1508083
+5,New Customers,1587,1368820
+6,Credits Only (No Orders),23,1404
+7,Change in Revenue With No Customer Number,,340488
+8,Year 2 Revenue,,9305504
