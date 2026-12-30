@@ -4,6 +4,8 @@
 
 **[Open the Revenue Plan Builder](https://pct1992-revenue-plan-builder.share.connect.posit.cloud/)** to change the assumptions and see a new plan. It runs in your browser with nothing to install and no login. If nobody has used it for a while, it may need a moment to start.
 
+**[Open the Customer Health Dashboard](https://public.tableau.com/app/profile/peter.thompson3425/viz/CustomerHealth_17985899414070/CustomerGroups)** on Tableau Public to see customer groups, the revenue bridge, the largest customers, and who to contact first.
+
 Next year's revenue plan comes to £9.35 million, 0.5% above last year. Existing customers bring in 68% of it. Growing 10% instead would take £883,000 more, or about 1,025 extra new customers on top of last year's 1,587.
 
 This project builds a revenue plan from the customer up, using two years of real orders from a UK online gift seller. It uses PostgreSQL, R, Shiny, and Tableau. The plan covers December 2011 to November 2012.
@@ -32,7 +34,7 @@ The Revenue Plan Builder lets you change retention, order size, large accounts, 
 
 ## The Dashboard
 
-The Customer Health dashboard is a Tableau workbook with five pages:
+The [Customer Health dashboard](https://public.tableau.com/app/profile/peter.thompson3425/viz/CustomerHealth_17985899414070/CustomerGroups) is on Tableau Public and has five pages:
 
 - **Customer Groups:** how much revenue each month's new customers kept bringing in
 - **Revenue Bridge:** what changed from one year to the next, by country and account size
@@ -40,7 +42,7 @@ The Customer Health dashboard is a Tableau workbook with five pages:
 - **Who to Contact:** customers with high past spending and a falling chance of ordering again
 - **Method and Limitations:** how the figures were made and what they can't show
 
-Open `dashboard/customer_health.twbx` in Tableau Public, which is free. Customer numbers in it are new ones, not the originals.
+The same workbook is in `dashboard/customer_health.twbx`, which opens in the free Tableau Public app. Customer numbers in it are new ones, not the originals. The pages have a fixed size, so they're easier to read on a computer than on a phone.
 
 ## How It Works
 
