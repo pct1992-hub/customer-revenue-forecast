@@ -122,7 +122,8 @@ STEPS = ["Year Before", "Lost Customers", "Spent Less", "Spent More", "New Custo
 GROUPS = ["Largest Customer", "Top 10 Customers", "Top 1% of Customers", "Top 10% of Customers"]
 c, b, g, l, k = "cohorts", "bridge", "concentration_groups", "largest_customers", "contact"
 COLS = ["none:Customer:nk", "none:Country:nk", "none:Last Order:ok", "none:Past Spending:ok", "none:c_Was:nk", "none:c_Is:nk", "usr:c_Risk:ok"]
-BF = (("none:Country:nk", 2), ("none:Size Group:nk", 3)); KF = (("none:Country:nk", 4), ("none:Size Group:nk", 5))
+# Menu groups start at 12: Tableau drops the data source from group 2 when it saves, and the menu then stops changing the four figures.
+BF = (("none:Country:nk", 12), ("none:Size Group:nk", 13)); KF = (("none:Country:nk", 14), ("none:Size Group:nk", 15))
 SHEETS = dict([
  sheet("Group Heatmap", c, "Share of Each Group's First Month, by Months Since First Seen", "Each row is the customers first seen in one month. The number beside the month is how many there were.",
        ["none:First Seen:nk", "none:Customers:ok", "none:Months Since:ok", "usr:c_Share:qk", "sum:Revenue:qk", "sum:Customers Ordering:qk"], f"({ref(c, 'none:First Seen:nk')} / {ref(c, 'none:Customers:ok')})", ref(c, "none:Months Since:ok"), "Square",
@@ -160,9 +161,9 @@ SHEETS = dict([
        tip=tooltip(k, "none:Customer:nk", [("Past spending", "none:Past Spending:ok"), ("Chance before", "none:c_Was:nk"), ("Chance now", "none:c_Is:nk"), ("Spending at risk", "usr:c_Risk:qk")]),
        style=axes(no_axis(ref(k, "usr:c_Risk:qk"))) + "<style-rule element='header'>" + "".join(width(k, x, w) for x, w in zip(COLS, (92, 145, 95, 132, 112, 112, 80))) + "</style-rule>",
        true="c_Flag", shared=KF, sorts=by(ref(k, "none:Customer:nk"), ref(k, "usr:c_Risk:qk"))),
- sheet("Spending and Chance", k, "Spending and Chance", "Each dot spent £1,000 or more", ["none:Customer:nk", "usr:c_Today:qk", "usr:c_Spent:qk", "none:c_Group:nk", "none:Country:nk", "usr:c_Then:qk"], ref(k, "usr:c_Spent:qk"), ref(k, "usr:c_Today:qk"), "Circle",
-       enc(k, color="none:c_Group:nk", lod=["none:Customer:nk", "none:Country:nk"], tooltip="usr:c_Then:qk"),
-       tip=tooltip(k, "none:Customer:nk", [("Country", "none:Country:nk"), ("Past spending", "usr:c_Spent:qk"), ("Chance before", "usr:c_Then:qk"), ("Chance now", "usr:c_Today:qk")]),
+ sheet("Spending and Chance", k, "Spending and Chance", "Each dot spent £1,000 or more", ["none:Customer:nk", "usr:c_Today:qk", "usr:c_Spent:qk", "none:c_Group:nk", "none:Country:nk", "none:c_Was:nk", "none:c_Is:nk"], ref(k, "usr:c_Spent:qk"), ref(k, "usr:c_Today:qk"), "Circle",
+       enc(k, color="none:c_Group:nk", lod=["none:Customer:nk", "none:Country:nk", "none:c_Was:nk", "none:c_Is:nk"]),
+       tip=tooltip(k, "none:Customer:nk", [("Country", "none:Country:nk"), ("Past spending", "usr:c_Spent:qk"), ("Chance before", "none:c_Was:nk"), ("Chance now", "none:c_Is:nk")]),
        style=axes(f"<encoding attr='space' class='0' field='{ref(k, 'usr:c_Spent:qk')}' field-type='quantitative' max='1000000' min='700' range-type='fixed' scale='log' scope='rows' type='space' />", axis(ref(k, "usr:c_Spent:qk"), "rows", "Past Spending (Log Scale)"), axis(ref(k, "usr:c_Today:qk"), "cols", "Chance Now")),
        shared=KF, sorts=manual(ref(k, "none:c_Group:nk"), ["Listed", "Not Listed"]), size="0.6"),
 ])

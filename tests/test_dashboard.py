@@ -52,6 +52,10 @@ check("warning sign test: 84 customers, 39% against 90%", f.Customers == 84 and 
 
 new = pd.concat([k.Customer, largest.Customer]); check("only new customer numbers", new.str.fullmatch(r"C\d{4}").all())
 twb = book.read("customer_health.twb").decode("utf-8")
+menus = re.findall(r"<filter class='categorical' column='([^']*)' filter-group='(\d+)'", twb)
+check("every menu names its data source and avoids group 2", len(menus) == 24 and all(c.startswith("[federated.") and int(n) > 2 for c, n in menus))
+dots = twb[twb.index('<worksheet name="Spending and Chance"'):]; dots = dots[:dots.index("</worksheet>")]
+check("the dot chart's pop-up uses the Under 1% wording", all(f"<[federated.contact].[none:{c}:nk]>" in dots for c in ("c_Was", "c_Is")) and "usr:c_Then" not in dots)
 check("no order lines or product details", not any(re.search("invoice|stock|description", col, re.I) for d in data.values() for col in d.columns))
 for d in data.values(): assert not d.isna().any().any()
 print("all dashboard checks passed")
