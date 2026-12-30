@@ -42,5 +42,6 @@ gap <- target - summary[4, amount]; per_new <- sum(new_total) / nrow(joined)
 answers <- data.table(measure = c("Last Year", "Target", "Gap to Target", "New Customers in Plan", "Plan-Year Revenue per New Customer", "Extra New Customers Needed", "Points of Retained Revenue Needed", "Unidentified Growth Used"),
                       value = c(last_year, target, gap, nrow(joined), per_new, gap / per_new, 100 * gap / sum(base$last_year), 100 * growth))
 tests <- rbindlist(lapply(Sys.glob("data/interim/tests/scores_*.csv"), fread), fill = TRUE)[order(horizon, date, method)]
-fwrite(tests, "outputs/27_method_tests.csv"); fwrite(plan, "outputs/28_plan_by_month.csv"); fwrite(summary, "outputs/29_plan_summary.csv"); fwrite(answers, "outputs/30_target_gap.csv")
+chances <- rbindlist(lapply(Sys.glob("data/interim/tests/groups_*.csv"), fread))[order(horizon, date, method, group)]   # estimated chance of returning against what happened
+fwrite(chances, "outputs/32_chance_test.csv"); fwrite(tests, "outputs/27_method_tests.csv"); fwrite(plan, "outputs/28_plan_by_month.csv"); fwrite(summary, "outputs/29_plan_summary.csv"); fwrite(answers, "outputs/30_target_gap.csv")
 options(width = 160, scipen = 50); print(existing); print(plan, digits = 7); print(summary); print(answers)

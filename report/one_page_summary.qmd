@@ -1,0 +1,88 @@
+---
+title: "Next Year's Revenue: Plan for About the Same as Last Year"
+subtitle: "One-Page Summary for the CFO of a UK Online Gift Seller"
+author: "Peter Thompson"
+date: 2026-12-29
+date-format: "MMMM D, YYYY"
+lang: en
+execute:
+  echo: false
+  warning: false
+  message: false
+format:
+  pdf:
+    documentclass: scrartcl
+    papersize: letter
+    fontsize: 10pt
+    geometry: "top=0.5in, bottom=0.45in, left=0.8in, right=0.8in"
+    number-sections: false
+    pagestyle: empty
+    colorlinks: true
+    include-in-header:
+      text: |
+        \usepackage{enumitem}
+        \setlist{nosep, leftmargin=1.4em}
+        \renewcommand{\arraystretch}{.95}
+        \setkomafont{title}{\normalfont\sffamily\bfseries\Large}
+        \setkomafont{subtitle}{\normalfont\sffamily\normalsize}
+        \setkomafont{author}{\small}
+        \setkomafont{date}{\small}
+        \RedeclareSectionCommand[beforeskip=1.0ex plus .2ex, afterskip=.4ex]{section}
+        \setkomafont{section}{\normalfont\sffamily\bfseries\normalsize}
+        \setlength{\LTpre}{4pt}\setlength{\LTpost}{4pt}
+        \renewcommand*{\titlepagestyle}{empty}
+        \makeatletter
+        \renewcommand{\@maketitle}{{\raggedright\usekomafont{title}\@title\par\vskip 2pt\usekomafont{subtitle}\@subtitle\par\vskip 2pt\usekomafont{author}\@author, \@date\par\vskip 4pt}}
+        \makeatother
+---
+
+```{r}
+# Uses the same saved results and checks as the full report.
+source("setup.R")
+```
+
+**Plan for `r gbp_m(plan$total)` from December 2011 to November 2012, `r pct(100 * (plan$total / plan$last_year - 1), 1)` above last year. The 90% range is `r gbp_m(plan$lower)` to `r gbp_m(plan$upper)`. Existing customers should bring in `r pct(100 * part("Existing") / plan$total)` of it.** Growing 10% would take `r gbp_k(plan$gap)` more, or about `r num(plan$extra_new)` new customers on top of last year's `r num(plan$new_customers)`.
+
+**Try the plan yourself: [Revenue Plan Builder](`r APP`).** Change retention, order size, large accounts, new customers, or the target, and see a new plan. The [Customer Health Dashboard](`r DASHBOARD`) shows what happened and who to contact.
+
+# The Plan
+
+```{r}
+#| tbl-colwidths: [26,15,15,15,15,14]
+types <- c("Existing", "New", "Unidentified", "Total")
+show(data.frame(`Revenue Type` = c("Existing Customers", "New Customers", "No Customer Number", "**Total**"), `Last Year` = gbp(c(p$existing_last_year, p$new_last_year, p$unidentified_last_year, plan$last_year)),
+  Plan = paste0("**", gbp(sapply(types, part)), "**"), Low = gbp(sapply(types, part, "lower")), High = gbp(sapply(types, part, "upper")), `Share of Plan` = pct(100 * sapply(types, part) / plan$total), check.names = FALSE), "lrrrrr")
+```
+
+*Low and high are a 90% range, so their rows don't add up. Other columns may be off by a pound or two.*
+
+# How Much Is at Risk
+
+- **The plan already assumes that `r gbp_m(p$known_last_year - part("Existing"))` of known customers' spending won't repeat.** Last year, the customers the company already had brought in `r pct(kept("All Known Customers", "Net Revenue Retention (%)"), 1)` as much as the year before.
+- **Losing the 5 largest customers would cut the plan by `r gbp_k(lose_5)`, or `r pct(100 * lose_5 / plan$total)`.** The top 10 made up `r pct(share("Top 10 Customers"), 1)` of revenue from known customers last year.
+- **`r nrow(listed)` high spenders are less likely to order again.** They spent `r gbp_k(sum(listed$"Past Spending"))` over two years, and their average chance of ordering in the next 12 months fell from `r pct(100 * mean(listed$"Chance Six Months Ago"))` to `r pct(100 * mean(listed$"Chance Now"))` in six months. This is an estimate and doesn't explain why they went quiet.
+
+# What the Plan Depends On
+
+```{r}
+#| tbl-colwidths: [66,34]
+effect <- function(input) paste0("Up or down ", gbp_k(move(input)))
+show(data.frame(Change = c("Losing the 5 largest customers", "Keeping 5 points more or less of existing customers' revenue", "Existing customers ordering 5% more or less", "5 points more or less growth in sales with no customer number", "5% more or fewer new customers"),
+  `Effect on the Plan` = c(paste0("Down ", gbp_k(lose_5)), effect("Revenue Kept From Existing Customers"), effect("How Often or How Much They Order"), effect("Growth, No Customer Number"), effect("Number of New Customers")), check.names = FALSE), "lr")
+```
+
+# What to Do
+
+1. **Plan for flat revenue.** Treat 10% growth as a stretch that needs its own plan for winning customers.
+2. **Contact the `r nrow(listed)` high spenders first,** starting with the most spending at risk. Leave out some at random, to learn whether contact works.
+3. **Assign someone to each of the 20 largest accounts,** and watch their orders every month.
+4. **Forecast the total with last year's revenue times the share kept.** More advanced models didn't forecast the total better. One of them is useful for ranking which customers to contact.
+
+# What Could Change This
+
+- **The plan rests on one year's retention.** There are only two years of data, so that rate can't be tested on another year. In the 12-month test, every method forecast at least 24% too much before this correction.
+- **The range is narrower than the real uncertainty.** It doesn't cover a shift in the market or a different retention rate.
+- **Growth of `r s$growth`% in sales with no customer number is an assumption,** halfway between no growth and last year's `r pct(p$growth_high)`. Those sales were `r pct(100 * other[["Year 2"]] / all_revenue[["Year 2"]])` of last year's revenue.
+- **The data covers one company from 2009 to 2011** and has no costs. Its rates may not fit others.
+
+*Source: Chen, D. (2012). Online Retail II [Dataset]. UCI. <https://doi.org/10.24432/C5CG6D>. CC BY 4.0. Independent project. Code on [GitHub](`r CODE`).*

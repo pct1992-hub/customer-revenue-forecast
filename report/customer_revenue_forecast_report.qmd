@@ -1,0 +1,324 @@
+---
+title: "How Much of Next Year's Revenue Is Already on the Books?"
+subtitle: "A Customer Revenue Forecast for a UK Online Gift Seller"
+author: "Peter Thompson"
+date: 2026-12-29
+date-format: "MMMM D, YYYY"
+lang: en
+execute:
+  echo: false
+  warning: false
+  message: false
+format:
+  html:
+    embed-resources: true
+    theme: cosmo
+    css: report.css
+    toc: true
+    toc-depth: 2
+    toc-title: "Contents"
+    format-links: false
+    fig-dpi: 200
+    fig-width: 7.2
+  pdf:
+    documentclass: scrartcl
+    papersize: letter
+    fontsize: 11pt
+    geometry: margin=1in
+    number-sections: false
+    colorlinks: true
+    fig-pos: "H"
+    fig-width: 6.5
+    include-in-header:
+      text: |
+        \usepackage{needspace}
+        \addtokomafont{title}{\let\huge\Large}
+        \setkomafont{caption}{\bfseries\small}
+        \setkomafont{captionlabel}{\bfseries\small}
+---
+
+```{r}
+#| label: setup
+# Every figure in this report comes from the saved results. setup.R stops the build if a claim made in words stops being true.
+source("setup.R")
+room <- function(lines) knitr::asis_output(if (knitr::is_latex_output()) sprintf("\n\n\\needspace{%d\\baselineskip}\n\n", lines) else "")
+
+# A sideways bridge: each step starts where the last one ended.
+bridge_chart <- function(d, widest = 34) {
+  end <- cumsum(ifelse(d$kind == "Total" & seq_len(nrow(d)) > 1, 0, d$amount))
+  d$from <- ifelse(d$kind == "Total", 0, end - d$amount); d$to <- ifelse(d$kind == "Total", d$amount, end)
+  d$row <- rev(seq_len(nrow(d))); d$label <- ifelse(d$kind == "Total", gbp_short(d$amount), signed(d$amount, gbp_short))
+  ggplot(d) + geom_rect(aes(xmin = from, xmax = to, ymin = row - .32, ymax = row + .32, fill = kind)) +
+    geom_text(aes(x = pmax(from, to), y = row, label = label), hjust = -.08, size = 3.3, colour = INK) +
+    scale_fill_manual(values = c(Adds = BLUE, Removes = RED, Total = TOTAL), breaks = c("Adds", "Removes", "Total")) +
+    scale_y_continuous(breaks = d$row, labels = sapply(strwrap(d$step, widest, simplify = FALSE), paste, collapse = "\n"), expand = expansion(add = .25)) +
+    scale_x_continuous(labels = function(x) ifelse(x == 0, "\u00a30", paste0("\u00a3", x / 1e6, "M")), breaks = seq(0, 1e7, 2.5e6), expand = expansion(mult = c(0, .12))) + coord_cartesian(clip = "off") +
+    labs(x = "Revenue", y = NULL)
+}
+kind_of <- function(amount) ifelse(amount > 0, "Adds", "Removes")
+```
+
+## The Short Answer
+
+**Plan for about `r gbp_m(plan$total)` next year, `r pct(100 * (plan$total / plan$last_year - 1), 1)` above last year. Existing customers should bring in `r gbp_m(part("Existing"))` of it, or `r pct(100 * part("Existing") / plan$total)`.** Nothing in the data shows contracts, so this rests on how much of last year's spending is likely to repeat.
+
+This project uses two years of real orders to build a revenue plan from the customer up. "Last year" means December 2010 to November 2011. "Next year" means December 2011 to November 2012, the first year after the data ends.
+
+**Try the plan yourself: [Revenue Plan Builder](`r APP`).** Change retention, order size, large accounts, new customers, or the revenue target, and see a new plan. It runs in a browser with no login. If nobody has used it for a while, it may need a moment to start.
+
+`r room(16)`
+
+```{r}
+#| label: tbl-answers
+#| tbl-colwidths: [46,54]
+#| tbl-cap: "Five Questions and Their Answers"
+show(data.frame(Question = c("How much revenue should come from existing customers?", "How many new customers for 10% growth?",
+    "Which customers are likely to stop buying?", "How much depends on the largest accounts?", "Do advanced models beat simple methods?"),
+  Answer = c(sprintf("%s, or %s of the plan.", gbp_m(part("Existing")), pct(100 * part("Existing") / plan$total)),
+    sprintf("About %s: last year's %s, plus %s more.", num(plan$new_customers + plan$extra_new), num(plan$new_customers), num(plan$extra_new)),
+    sprintf("%s high spenders stand out. Their average chance of ordering again fell from %s to %s.", nrow(listed), pct(100 * mean(listed$`Chance Six Months Ago`)), pct(100 * mean(listed$`Chance Now`))),
+    sprintf("Losing the 5 largest would cut the plan by %s, or %s.", gbp_k(lose_5), pct(100 * lose_5 / plan$total)),
+    "Not for total revenue. One model is better at picking out the best customers six months ahead.")), "ll")
+```
+
+## The App and the Dashboard
+
+**The app answers "what if?" The dashboard shows what happened and who to contact.**
+
+- **[Revenue Plan Builder](`r APP`)** (@fig-app) lets you change the assumptions. It shows the new plan by month, the gap to the target, and what matters most. It also exports to Excel.
+- **[Customer Health Dashboard](`r DASHBOARD`)** on Tableau Public shows customer groups, the revenue bridge, the largest customers, and a contact list that you can filter.
+
+![The Revenue Plan Builder at Its Starting Values](app_screenshot.png){#fig-app fig-alt="Screenshot of the Revenue Plan Builder. Sliders for retention, order frequency, and order value are on the left. The plan of 9.35 million pounds and a chart of revenue by month are on the right." width=100%}
+
+## Next Year's Plan Is About Flat
+
+**The plan is `r gbp(plan$total)`, against `r gbp(plan$last_year)` last year. The 90% range is `r gbp_m(plan$lower)` to `r gbp_m(plan$upper)`.**
+
+`r room(10)`
+
+```{r}
+#| label: tbl-plan
+#| tbl-colwidths: [26,14,14,14,14,18]
+#| tbl-cap: "The Plan by Type of Revenue"
+last <- c(p$existing_last_year, p$new_last_year, p$unidentified_last_year)
+types <- c("Existing", "New", "Unidentified", "Total")
+show(data.frame(`Revenue Type` = c("Existing Customers", "New Customers", "No Customer Number", "Total"), `Last Year` = gbp(c(last, plan$last_year)),
+  Plan = gbp(sapply(types, part)), Low = gbp(sapply(types, part, "lower")), High = gbp(sapply(types, part, "upper")),
+  `Share of Plan` = pct(100 * sapply(types, part) / plan$total), check.names = FALSE), "lrrrrr")
+```
+
+*Low and high are a 90% range. The rows' limits don't add up to the total's, because all three are unlikely to be low, or high, at once. Other rows may differ from the total by a pound or two. For last year, "new" means first seen that year.*
+
+Each part uses a simple rule:
+
+- **Existing customers:** last year's revenue times the share kept in the one full year that can be checked. That was `r pct(kept("Large Account", "Net Revenue Retention (%)"), 1)` for large accounts and `r pct(kept("Small Account", "Net Revenue Retention (%)"), 1)` for small ones. A large account placed at least 4 orders in the past year, averaging £300 or more.
+- **New customers:** last year's pattern again, with `r num(plan$new_customers)` new customers.
+- **No customer number:** the same month last year plus `r s$growth`%. That rate is an assumption, halfway between no growth and last year's `r pct(p$growth_high)`.
+
+```{r}
+#| label: fig-plan
+#| fig-cap: "From Last Year to the Plan"
+#| fig-alt: "Bridge chart. Last year's revenue of 9.31 million pounds falls by 1.55 million that existing customers are not expected to repeat, then rises by 1.37 million from new customers and 225 thousand from growth in revenue with no customer number, to reach a plan of 9.35 million."
+#| fig-height: 2.7
+b <- build_bridge(s, p); b$step[b$step == "Revenue Existing Customers Don't Repeat"] <- "Spending That Known Customers Don't Repeat"
+bridge_chart(data.frame(step = b$step, amount = b$amount, kind = ifelse(b$kind == "total", "Total", kind_of(b$amount))))
+```
+
+**September to November should bring in `r pct(100 * fall)` of the year's revenue**, so a slow start doesn't mean the plan is lost, and a weak fall can't be made up later. In @fig-months, the lines show the 90% range for each month's total.
+
+```{r}
+#| label: fig-months
+#| fig-cap: "The Plan by Month"
+#| fig-alt: "Stacked bar chart of planned revenue by month from December 2011 to November 2012, split into existing customers, new customers, and revenue with no customer number. Revenue is lowest in April and highest in November, at about 1.46 million pounds. Lines show the range for each month."
+#| fig-height: 3
+m <- plan$months; types <- c("Existing Customers", "New Customers", "No Customer Number")
+long <- data.frame(month = rep(m$month, 3), type = factor(rep(types, each = 12), levels = rev(types)), amount = c(m$existing, m$new, m$unidentified))
+ggplot(long, aes(factor(month), amount)) + geom_col(aes(fill = type), width = .62, colour = "white", linewidth = .4) +
+  geom_errorbar(data = m, aes(x = factor(month), y = total, ymin = lower, ymax = upper), width = .16, linewidth = .45, colour = INK) +
+  scale_fill_manual(values = setNames(c(BLUE, ORANGE, GREEN), types), breaks = types) +
+  scale_x_discrete(labels = function(x) ifelse(substr(x, 6, 7) %in% c("12", "01"), format(as.Date(x), "%b\n%Y"), format(as.Date(x), "%b"))) +
+  scale_y_continuous(labels = function(x) ifelse(x == 0, "\u00a30", paste0("\u00a3", x / 1e6, "M")), expand = expansion(mult = c(0, .04))) +
+  labs(x = NULL, y = "Revenue") + theme(panel.grid.major.x = element_blank(), panel.grid.major.y = element_line(colour = "#e7e7e7"))
+```
+
+## Last Year's Growth Didn't Come From Known Customers
+
+**Revenue grew `r pct(100 * (all_revenue[["Year 2"]] / all_revenue[["Year 1"]] - 1), 1)` last year, but revenue from known customers fell `r pct(100 * (1 - known[["Year 2"]] / known[["Year 1"]]), 1)`.** Sales with no customer number rose `r gbp_k(step_of(7))` and made up the difference. Some may be from known customers.
+
+```{r}
+#| label: fig-bridge
+#| fig-cap: "From the Year Before to Last Year"
+#| fig-alt: "Bridge chart. Revenue of 9.18 million pounds in the year before falls by 1.03 million from lost customers and 2.07 million from customers who spent less, then rises by 1.51 million from customers who spent more, 1.37 million from new customers, and 342 thousand from other changes, to reach 9.31 million last year."
+#| fig-height: 3
+d <- data.frame(step = c("Year Before", paste0(c("Lost Customers", "Customers Who Spent Less", "Customers Who Spent More", "New Customers"), " (", num(sapply(2:5, step_of, "Customers")), ")"), "Other Changes", "Last Year"),
+  amount = c(step_of(1), sapply(2:5, step_of), step_of(6) + step_of(7), step_of(8)))
+d$kind <- ifelse(d$step %in% c("Year Before", "Last Year"), "Total", kind_of(d$amount)); bridge_chart(d)
+```
+
+*The number of customers is in parentheses. Other changes are revenue with no customer number and `r step_of(6, "Customers")` customers with credits but no orders.*
+
+The company replaced the customers it lost, but not the revenue. It gained `r num(step_of(5, "Customers"))` customers and lost `r num(step_of(2, "Customers"))`. New customers added `r gbp_m(step_of(5))`, while the customers it already had brought in `r gbp_m(-(step_of(2) + step_of(3) + step_of(4)))` less than the year before.
+
+`r room(12)`
+
+```{r}
+#| label: tbl-retention
+#| tbl-colwidths: [25,39,12,12,12]
+#| tbl-cap: "Three Ways to Measure Retention"
+cols <- c("Customer Retention (%)", "Gross Revenue Retention (%)", "Net Revenue Retention (%)")
+show(data.frame(Measure = c("Customer Retention", "Gross Revenue Retention", "Net Revenue Retention"),
+  `What It Means` = c("Share of the year before's customers who ordered again last year.", "Share of their revenue kept, ignoring any increases.", "Share of their revenue kept, including increases."),
+  All = pct(sapply(cols, kept, group = "All Known Customers"), 1), Large = pct(sapply(cols, kept, group = "Large Account"), 1), Small = pct(sapply(cols, kept, group = "Small Account"), 1), check.names = FALSE), "llrrr")
+```
+
+These rates describe one company in one period. They aren't a guide to what's normal elsewhere.
+
+## Growing 10% Would Take About `r num(plan$extra_new)` More New Customers
+
+**A 10% target is `r gbp_m(plan$target)`, which is `r gbp_k(plan$gap)` more than the plan.** Closing the gap with new customers alone means winning `r pct(100 * plan$extra_new / plan$new_customers)` more of them than last year. Each new customer brings in about `r gbp(plan$per_new)` within the plan year, because many join partway through.
+
+Keeping more revenue from existing customers makes the target easier. Each extra point of last year's revenue kept is worth `r gbp_k(plan$point)`.
+
+`r room(10)`
+
+```{r}
+#| label: tbl-target
+#| tbl-colwidths: [25,25,25,25]
+#| tbl-cap: "Ways to Reach 10% Growth"
+show(data.frame(`Extra Points Kept` = ifelse(ways$points == 0, "None", ways$points), `Worth` = gbp(ways$revenue), `Extra New Customers` = num(ways$extra_new),
+  `Rise Over Last Year` = paste0("+", pct(100 * ways$extra_new / plan$new_customers)), check.names = FALSE), "lrrr")
+```
+
+Without any extra new customers, the company would need to keep `r num(plan$extra_points)` more points of last year's revenue. The plan assumes it keeps about `r pct(100 * part("Existing") / p$known_last_year)`, so that would be a large jump.
+
+## The Plan Depends Most on Large Accounts and Repeat Spending
+
+**Losing the 5 largest customers would cut the plan by `r gbp_k(lose_5)`, more than any other change tested here.** Next is the share of revenue existing customers keep: 5 points either way moves the plan by `r gbp_k(move("Revenue Kept From Existing Customers"))`.
+
+```{r}
+#| label: fig-matters
+#| fig-cap: "What Moves the Plan Most"
+#| fig-alt: "Bar chart of how far the plan moves for each change. Losing the 5 largest customers removes 777 thousand pounds. A 5 point change in revenue kept moves it 395 thousand either way, a 5 percent change in ordering 318 thousand, and changes in new customers and in revenue with no customer number about 70 thousand each."
+#| fig-height: 3
+d <- matters; d$name <- ifelse(d$change == "", d$input, paste0(d$input, "\n(", d$change, " Up or Down)")); d$name <- sub("points", "Points", d$name)
+d$row <- rev(seq_len(nrow(d)))
+long <- rbind(data.frame(row = d$row, amount = d$down, kind = "Lowers the Plan"), data.frame(row = d$row, amount = d$up, kind = "Raises the Plan")); long <- long[!is.na(long$amount), ]
+ggplot(long) + geom_rect(aes(xmin = pmin(0, amount), xmax = pmax(0, amount), ymin = row - .3, ymax = row + .3, fill = kind)) + geom_vline(xintercept = 0, colour = TOTAL, linewidth = .4) +
+  geom_text(aes(x = amount, y = row, label = signed(amount, gbp_short), hjust = ifelse(amount < 0, 1.1, -.1)), size = 3.1, colour = INK) +
+  scale_fill_manual(values = c("Lowers the Plan" = RED, "Raises the Plan" = BLUE)) + scale_y_continuous(breaks = d$row, labels = d$name) +
+  scale_x_continuous(labels = function(x) ifelse(x == 0, "\u00a30", paste0(ifelse(x < 0, "-", ""), "\u00a3", abs(x) / 1e3, "K")), breaks = seq(-750e3, 500e3, 250e3), expand = expansion(mult = c(.16, .12))) + coord_cartesian(clip = "off") + labs(x = "Change in the Plan", y = NULL)
+```
+
+A small group of customers holds much of the revenue. Last year the top 10 made up `r pct(share("Top 10 Customers"), 1)` of revenue from known customers, the top 1% made up `r pct(share("Top 1% of Customers"), 1)`, and the top 10% made up `r pct(share("Top 10% of Customers"), 1)`. These shares were about the same the year before.
+
+`r room(28)`
+
+## `r nrow(listed)` High Spenders Are Less Likely to Order Again
+
+**Start with customers who spent £2,000 or more over the two years and whose chance of ordering in the next 12 months fell at least 10 points since June.** There are `r nrow(listed)`. They spent `r gbp(sum(listed$"Past Spending"))` in total, and their average chance fell in those six months from `r pct(100 * mean(listed$"Chance Six Months Ago"))` to `r pct(100 * mean(listed$"Chance Now"))`.
+
+A falling chance was a useful warning sign in last year's test. Of the `r flagged$Customers` customers who had spent £1,000 or more and dropped at least 10 points, `r pct(flagged$"Ordered Again (%)")` ordered again. Among those with no drop, `r pct(steady$"Ordered Again (%)")` did.
+
+`r room(15)`
+
+```{r}
+#| label: tbl-contact
+#| tbl-colwidths: [14,14,18,16,18,20]
+#| tbl-cap: "The First 10 Customers to Contact"
+ten <- head(listed, 10); chance <- function(x) ifelse(x < .01, "Under 1%", pct(100 * x + 1e-6))
+show(data.frame(Customer = ten$Customer, `Last Order` = format(as.Date(ten$`Last Order`), "%b %Y"), `Past Spending` = gbp(ten$`Past Spending`), `Chance in June` = chance(ten$`Chance Six Months Ago`),
+  `Chance in December` = chance(ten$`Chance Now`), `Spending at Risk` = gbp(ten$`At Risk`), check.names = FALSE), "llrrrr")
+```
+
+*Customer numbers aren't the originals. Spending at risk is past spending times the drop in chance. It ranks the list and isn't a forecast. The [dashboard](`r DASHBOARD`) has the full list and lets you change both limits.*
+
+More widely, `r num(nrow(unlikely))` of last year's `r num(nrow(active))` paying customers have less than an even chance of ordering again. They spent `r gbp_k(sum(unlikely$revenue_last_year))` last year. The plan already allows for losses like these: it assumes that `r gbp_m(p$known_last_year - part("Existing"))` of known customers' spending won't repeat.
+
+Each chance is an estimate from past orders. It doesn't explain why a customer went quiet, and nothing here shows that contacting them would bring them back.
+
+## Advanced Models Didn't Forecast Total Revenue Better
+
+**In the 12-month test, every method forecast at least 24% too much. The simplest one, repeating last year's revenue, came closest at `r pct(error_12("Repeat Last Year"))` too high.** The test forecast December 2010 to November 2011 using only what was known on December 1, 2010.
+
+```{r}
+#| label: fig-tests
+#| fig-cap: "How Far Off Each Method Was"
+#| fig-alt: "Dot chart of forecast error for five methods. Six-month tests range from 13 percent too low to 71 percent too high. In the 12-month test, repeating last year was 24 percent too high, the revised retention table 28 percent, the lifetime value model 34 percent, and the first retention table 51 percent. Machine learning was only tested over six months."
+#| fig-height: 3
+order <- c("Repeat Last Year", "Retention Table, Revised", "Retention Table", "Lifetime Value", "Machine Learning")
+d <- tests[tests$method %in% order, ]; d$method <- factor(d$method, rev(order)); d$test <- ifelse(d$horizon == 12, "12-Month Test", "6-Month Tests (7 Start Dates)")
+ggplot(d, aes(error_pct, method)) + geom_vline(xintercept = 0, colour = TOTAL, linewidth = .5) +
+  geom_point(aes(colour = test, shape = test, size = test), alpha = .85) + scale_colour_manual(values = c(ORANGE, BLUE)) + scale_shape_manual(values = c(18, 16)) + scale_size_manual(values = c(4.6, 2.6)) +
+  scale_x_continuous(labels = function(x) paste0(ifelse(x > 0, "+", ""), x, "%"), breaks = seq(-20, 80, 20)) + labs(x = "Forecast Compared With Actual Revenue", y = NULL)
+```
+
+*Machine learning needs earlier periods to learn from, so it could only be tested six months ahead. The retention table was revised after its first result, so both versions are shown.*
+
+- **The advanced models did about as well as the simple one over six months.** The average miss was `r pct(over_6("Lifetime Value"))` for the lifetime value model, `r pct(over_6("Machine Learning"))` for machine learning, and `r pct(over_6("Repeat Last Year"))` for repeating last year.
+- **Forecasts that started in December or January, right after the busy fall, ran the highest.** This plan starts in December too, so the better results from later start dates shouldn't be trusted for it.
+- **Separate forecasts for large and small accounts made little difference** to the lifetime value model: `r pct(error_12("Lifetime Value, Split by Size"))` too high instead of `r pct(error_12("Lifetime Value"))`.
+
+**That's why the plan uses last year's revenue times the share kept.** It corrects for the overshoot, and anyone can check it in a spreadsheet. With only two years of data, that correction can't be tested on another year.
+
+### Where the Lifetime Value Model Helps
+
+**It's better at picking out the best customers six months ahead.** The 10% of customers it ranked highest brought in `r pct(over_6("Lifetime Value", "top_10_pct_share", mean))` of revenue, against `r pct(over_6("Repeat Last Year", "top_10_pct_share", mean))` when ranking by last year's revenue. A perfect ranking would have reached `r pct(over_6("Lifetime Value", "best_possible_share", mean))`. Over 12 months the two were about equal.
+
+**Its chances of returning ran too high.** In the 12-month test it expected `r pct(tests$predicted_return[tests$horizon == 12 & tests$method == "Lifetime Value"])` of customers to order again, and `r pct(tests$actual_return[tests$horizon == 12 & tests$method == "Lifetime Value"])` did. The chances in this report and the dashboard are lowered to match that result.
+
+```{r}
+#| label: fig-chance
+#| fig-cap: "Estimated and Actual Chance of Returning, Before the Adjustment"
+#| fig-alt: "Line chart of six groups of customers, comparing the model's estimated chance of returning with the share who ordered again. Every group is below the line where the two would match. Customers given about a 75 percent chance came back 53 percent of the time."
+#| fig-height: 2.9
+d <- chances[chances$horizon == 12 & chances$method == "Lifetime Value", ]
+ggplot(d, aes(predicted, returned)) + geom_abline(colour = "#9aa0a6", linetype = "dashed") + geom_line(colour = BLUE, linewidth = .8) + geom_point(colour = BLUE, size = 2.8) +
+  geom_text(aes(label = pct(returned)), vjust = 2, size = 3.1, colour = INK) + annotate("text", x = 53, y = 64, label = "Perfect Match", hjust = 1, size = 3.1, colour = QUIET) +
+  scale_x_continuous(limits = c(40, 100), labels = pct) + scale_y_continuous(limits = c(15, 100), labels = pct) + labs(x = "Estimated Chance of Ordering Again", y = "Share Who Ordered Again") +
+  theme(panel.grid.major.y = element_line(colour = "#e7e7e7"))
+```
+
+## Recommendations
+
+1. **Plan for flat revenue.** Use `r gbp_m(plan$total)` with a range of `r gbp_m(plan$lower)` to `r gbp_m(plan$upper)`. Treat 10% growth as a stretch that needs its own plan for winning customers.
+2. **Contact the `r nrow(listed)` high spenders first,** starting with the most spending at risk. To learn whether contact works, leave out some of them at random and compare how many in each group order again. With a list this short, only a large difference would show.
+3. **Protect the largest accounts.** Assign someone to each of the top 20, and watch their orders every month.
+4. **Use the simple method for the total and the model for the list.** Finance teams can forecast revenue with last year's revenue times the share kept. The lifetime value model is worth running to rank customers.
+5. **Collect a customer number on every order.** Sales without one were `r pct(100 * other[["Year 2"]] / all_revenue[["Year 2"]])` of last year's revenue, and they can't be tied to retention or to new customers.
+6. **Update the share kept as each month comes in.** The plan rests on one year's rate.
+
+## How the Revenue Was Counted
+
+**The raw file overstates revenue.** The two source sheets both include December 1 to 9, 2010. Loading both would count `r gbp_k(steps$"Revenue Removed"[steps$Step == 1])` twice.
+
+- **Revenue is product sales after cancellations and discounts.** It leaves out postage, fees, and adjustments.
+- **A lost customer placed no order in 12 months.** This is used only for reporting. The model estimates a chance for each customer instead.
+- **Repeated lines were kept,** because nothing shows whether they're errors.
+- **`r pct(100 * loaded("Rows With No Customer Number") / loaded("Rows in Both Sheets"))` of the original rows have no customer number.** Their revenue is real, so it has its own line in the plan.
+
+`r room(18)`
+
+```{r}
+#| label: tbl-steps
+#| tbl-colwidths: [48,12,13,13,14]
+#| tbl-cap: "What Each Cleaning Step Removed"
+show(data.frame(Step = steps$`Step Name`, `Rows Removed` = num(steps$`Rows Removed`), `Revenue Removed` = gbp(steps$`Revenue Removed`), `Rows Left` = num(steps$`Rows Left`), `Revenue Left` = gbp(steps$`Revenue Left`), check.names = FALSE), "lrrrr")
+```
+
+*A negative amount removed means the step took out charges, which raised revenue.*
+
+## Limitations
+
+- **One company, one period.** This is a UK gift seller from 2009 to 2011. Its rates shouldn't be used for other businesses.
+- **Two years of data.** There's only one full year-to-year comparison, and the holiday season appears only twice.
+- **The range is narrower than the real uncertainty.** It covers which customers happen to buy and how fast sales with no customer number grow. It doesn't cover a shift in the market or a different retention rate.
+- **No costs, marketing spending, or reasons for leaving.** Profit margin and the cost of winning a customer in the app are the user's assumptions.
+- **First seen isn't first purchase.** The data starts in December 2009, so many early customers were probably already buying.
+- **Lost may not mean gone.** A customer may have moved to another account number.
+- **The plan year can't be checked,** because the data ends in December 2011.
+
+## Data and Code
+
+Chen, D. (2012). *Online Retail II* [Dataset]. UCI Machine Learning Repository. <https://doi.org/10.24432/C5CG6D>. CC BY 4.0.
+
+The SQL, R code, tests, and results are on [GitHub](`r CODE`), without the raw orders. This is an independent project.
