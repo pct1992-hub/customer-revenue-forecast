@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Much of Next Year&rsquo;s Revenue Is Already on the Books? A Customer Revenue Forecast</title>
+<meta name="author" content="Peter Thompson">
+<meta name="description" content="Existing customers should bring in 68% of next year&rsquo;s revenue. A customer revenue forecast in PostgreSQL, R, Shiny, and Tableau, using two years of real orders.">
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #fff; color: #191919; font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 800px; margin: 0 auto; padding: 56px 24px 72px; }
+.over { color: #666; margin: 0 0 6px; }
+h1 { font-size: 2.5rem; line-height: 1.15; margin: 0 0 8px; letter-spacing: -.01em; }
+.by { color: #666; margin: 0 0 28px; }
+.lead { font-size: 1.25rem; line-height: 1.45; font-weight: 600; margin: 0 0 14px; }
+h2 { font-size: 1.4rem; line-height: 1.3; margin: 48px 0 12px; }
+p { margin: 0 0 14px; } li { margin: 0 0 10px; } ul { padding-left: 22px; }
+a { color: #1d6ac4; overflow-wrap: anywhere; } a:focus-visible, .row:focus-visible, summary:focus-visible { outline: 2px solid #257de0; outline-offset: 3px; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 10px 0 8px; }
+.stats strong { display: block; font-size: 2.3rem; line-height: 1.15; font-weight: 700; }
+.stats .hit { color: #1d6ac4; }
+.stats span, .note { color: #666; font-size: .92rem; }
+.buttons { display: flex; flex-wrap: wrap; gap: 10px; margin: 28px 0 0; }
+.button { display: inline-block; padding: 9px 16px; border: 1px solid #c9ced6; border-radius: 8px; text-decoration: none; color: #191919; font-size: .97rem; }
+a.button:hover { border-color: #1d6ac4; color: #1d6ac4; } a.main { background: #1d6ac4; border-color: #1d6ac4; color: #fff; } a.main:hover { background: #175aa8; color: #fff; }
+.wake { margin-top: 12px; }
+.chart { margin: 6px 0; font-size: .92rem; }
+.row, .axis { display: grid; grid-template-columns: 215px 1fr; position: relative; }
+.row { height: 46px; align-items: center; } .name { line-height: 1.25; padding-right: 12px; } .row:hover .name, .row:focus .name { color: #1d6ac4; }
+.track { position: relative; height: 100%; }
+.track i, .track b { position: absolute; }
+.bar { height: 24px; top: 11px; } .bar.adds, .bar.removes { min-width: 3px; }
+.total { background: #6b7280; } .removes { background: #ec4647; } .adds { background: #257de0; }
+.track b { top: 11px; height: 24px; line-height: 24px; padding: 0 7px; font-size: .86rem; font-weight: 600; background: #fff; } .track b.inside { color: #fff; background: none; }
+.legend { color: #666; font-size: .86rem; margin: 2px 0 0; } .legend i { display: inline-block; width: 11px; height: 11px; margin: 0 5px 0 12px; } .legend i:first-child { margin-left: 0; }
+.lines { position: absolute; left: 215px; right: 0; top: 0; bottom: 0; } .lines i { position: absolute; top: 0; bottom: 0; border-left: 1px solid #e7e7e7; }
+.plot { position: relative; } .axis { height: 24px; color: #666; font-size: .84rem; } .axis div { position: relative; grid-column: 2; } .axis span { position: absolute; transform: translateX(-50%); top: 4px; }
+.tip { display: none; position: absolute; z-index: 2; left: 215px; top: 44px; background: #191919; color: #fff; border-radius: 8px; padding: 9px 12px; font-size: .85rem; line-height: 1.45; pointer-events: none; max-width: 340px; }
+.row:hover .tip, .row:focus .tip { display: block; } .row:nth-last-of-type(-n+2) .tip { top: auto; bottom: 44px; }
+.title { font-weight: 600; margin: 0; } details { margin: 10px 0 0; font-size: .92rem; } summary { cursor: pointer; color: #1d6ac4; }
+table { border-collapse: collapse; width: 100%; margin-top: 10px; font-variant-numeric: tabular-nums; } th, td { text-align: right; padding: 6px 0 6px 12px; border-bottom: 1px solid #e7e7e7; } th:first-child, td:first-child { text-align: left; padding-left: 0; } th { color: #555; font-weight: 600; vertical-align: bottom; }
+@media (max-width: 600px) { main { padding: 32px 18px 56px; } h1 { font-size: 2rem; } .stats { gap: 12px; } .stats strong { font-size: 1.75rem; } .stats span { font-size: .82rem; line-height: 1.35; display: block; }
+  .row, .axis { grid-template-columns: 118px 1fr; } .row { height: 56px; } .name { font-size: .82rem; line-height: 1.2; padding-right: 8px; } .bar, .track b { top: 16px; } .track b { font-size: .8rem; padding: 0 5px; } .axis { font-size: .74rem; } .lines { left: 118px; } .tip { left: 0; right: 0; max-width: none; top: 54px; } .row:nth-last-of-type(-n+2) .tip { bottom: 54px; } }
+</style>
+</head>
+<body>
+<main>
+<p class="over">A Customer Revenue Forecast for a UK Online Gift Seller</p>
+<h1>How Much of Next Year&rsquo;s Revenue Is Already on the Books?</h1>
+<p class="by">By Peter Thompson</p>
+<p class="lead">About two-thirds. Existing customers should bring in £6.36 million of a £9.35 million plan, if they repeat as much of their spending as they did last year.</p>
+<p>I used two years of real orders to build a revenue plan from the customer up, find which customers may stop buying, and test whether advanced models forecast better than simple ones. The plan covers December 2011 to November 2012, the first year after the data ends.</p>
+<div class="buttons">
+<a class="button main" href="https://pct1992-revenue-plan-builder.share.connect.posit.cloud/">Try the App</a>
+<a class="button" href="https://public.tableau.com/app/profile/peter.thompson3425/viz/CustomerHealth_17985899414070/CustomerGroups">Open the Dashboard</a>
+<a class="button" href="report/customer_revenue_forecast_report.html">Read the Report</a>
+<a class="button" href="report/one_page_summary.pdf">One-Page Summary</a>
+<a class="button" href="https://github.com/pct1992-hub/customer-revenue-forecast">GitHub</a>
+</div>
+<p class="note wake">In the app, change retention, order size, large accounts, new customers, or the target, and see a new plan. If the app has been idle, it needs a moment to start.</p>
+<h2>Where Next Year&rsquo;s Revenue Should Come From</h2>
+<div class="stats">
+<div><strong class="hit">68%</strong><span>existing customers</span></div>
+<div><strong>15%</strong><span>new customers</span></div>
+<div><strong>17%</strong><span>orders with no customer number</span></div>
+</div>
+<p class="note">Shares of the £9.35 million plan. The 90% range for the total is £8.90 million to £9.85 million.</p>
+<h2>New Customers Mostly Replace What Known Customers Stop Spending</h2>
+<p>Known customers aren&rsquo;t expected to repeat £1.55 million of last year&rsquo;s spending. New customers should replace £1.37 million of that. With some growth in orders that have no customer number, the plan ends up 0.5% above last year.</p>
+<p class="title">From Last Year to the Plan</p>
+<p class="legend"><i class="total"></i>Total <i class="removes"></i>Removes <i class="adds"></i>Adds</p>
+<div class="chart"><div class="plot"><div class="lines"><i style="left:0.00%"></i><i style="left:24.04%"></i><i style="left:48.08%"></i><i style="left:72.12%"></i><i style="left:96.15%"></i></div>
+<div class="row" tabindex="0"><span class="name">Last Year</span><span class="track"><i class="bar total" style="left:0.00%;width:89.48%"></i><b class="inside" style="right:10.52%">£9.31M</b></span><span class="tip"><strong>Last Year</strong><br>£9,305,504<br>December 2010 to November 2011</span></div>
+<div class="row" tabindex="0"><span class="name">Spending Known Customers Don&rsquo;t Repeat</span><span class="track"><i class="bar removes" style="left:74.61%;width:14.86%"></i><b class="" style="right:25.39%">-£1.55M</b></span><span class="tip"><strong>Spending Known Customers Don&rsquo;t Repeat</strong><br>-£1,545,877<br>Known customers spent £7,901,789 last year. The plan assumes 80% of it repeats.</span></div>
+<div class="row" tabindex="0"><span class="name">New Customers, as Last Year</span><span class="track"><i class="bar adds" style="left:74.61%;width:13.16%"></i><b class="" style="right:25.39%">+£1.37M</b></span><span class="tip"><strong>New Customers, as Last Year</strong><br>+£1,368,412<br>1,587 new customers, with the same spending as last year</span></div>
+<div class="row" tabindex="0"><span class="name">Growth, No Customer Number</span><span class="track"><i class="bar adds" style="left:87.77%;width:2.16%"></i><b class="" style="right:12.23%">+£225K</b></span><span class="tip"><strong>Growth, No Customer Number</strong><br>+£224,594<br>16% growth on last year&rsquo;s £1,403,715</span></div>
+<div class="row" tabindex="0"><span class="name">Plan</span><span class="track"><i class="bar total" style="left:0.00%;width:89.93%"></i><b class="inside" style="right:10.07%">£9.35M</b></span><span class="tip"><strong>Plan</strong><br>£9,352,633<br>December 2011 to November 2012, with a 90% range of £8.90 million to £9.85 million</span></div>
+</div><div class="axis"><div><span style="left:0.00%">£0</span><span style="left:24.04%">£2.5M</span><span style="left:48.08%">£5M</span><span style="left:72.12%">£7.5M</span><span style="left:96.15%">£10M</span></div></div></div>
+<p class="note">The 16% growth in orders with no customer number is an assumption, halfway between no growth and last year&rsquo;s 32%.</p>
+<details><summary>Show the Numbers as a Table</summary><table><thead><tr><th>Step</th><th>Revenue</th></tr></thead><tbody>
+<tr><td>Last Year</td><td>£9,305,504</td></tr>
+<tr><td>Spending Known Customers Don&rsquo;t Repeat</td><td>-£1,545,877</td></tr>
+<tr><td>New Customers, as Last Year</td><td>+£1,368,412</td></tr>
+<tr><td>Growth, No Customer Number</td><td>+£224,594</td></tr>
+<tr><td>Plan</td><td>£9,352,633</td></tr>
+</tbody></table></details>
+<h2>What I Found</h2>
+<ul>
+<li><strong>Growing 10% would take about 1,025 more new customers.</strong> Last year brought in 1,587, so that would be a 65% increase.</li>
+<li><strong>A few accounts matter a lot.</strong> Losing the 5 largest customers would cut the plan by £777,000, or 8%.</li>
+<li><strong>192 high spenders are the first to contact.</strong> Their average chance of ordering in the next 12 months fell from 67% to 43% in six months.</li>
+<li><strong>Advanced models didn&rsquo;t forecast total revenue better.</strong> In the 12-month test, repeating last year&rsquo;s revenue ran 24% too high and the customer lifetime value model ran 34% too high. The lifetime value model was better at picking out the best customers six months ahead.</li>
+</ul>
+<h2>How I Built It</h2>
+<ul>
+<li><strong>PostgreSQL</strong> cleans 1,067,371 rows of orders and records the revenue that each step removes.</li>
+<li><strong>R</strong> compares simple methods, a customer lifetime value model, and machine learning, using only what was known on each forecast date. Then it builds the plan.</li>
+<li><strong>The Shiny app</strong> lets you change the assumptions, see a new plan, and export it to Excel.</li>
+<li><strong>The Tableau dashboard</strong> shows customer groups, the revenue bridge, the largest customers, and who to contact.</li>
+</ul>
+<h2>Before You Use These Numbers</h2>
+<ul>
+<li><strong>The data is old and covers one company,</strong> a UK gift seller from 2009 to 2011. Its retention rates aren&rsquo;t a guide for other businesses.</li>
+<li><strong>The plan rests on one year&rsquo;s retention.</strong> With only two years of data, that rate can&rsquo;t be tested on another year.</li>
+<li><strong>The range is narrower than the real uncertainty.</strong> It doesn&rsquo;t cover a shift in the market or a different retention rate.</li>
+<li><strong>The data doesn&rsquo;t show why customers leave.</strong> The chance of ordering again is an estimate from past orders. The data also has no costs or marketing spending.</li>
+</ul>
+<h2>Data Source</h2>
+<p>Chen, D. (2012). <em>Online Retail II</em> [Dataset]. UCI Machine Learning Repository. <a href="https://doi.org/10.24432/C5CG6D">https://doi.org/10.24432/C5CG6D</a>. CC BY 4.0.</p>
+</main>
+</body>
+</html>

@@ -6,7 +6,7 @@
 
 **[Open the Customer Health Dashboard](https://public.tableau.com/app/profile/peter.thompson3425/viz/CustomerHealth_17985899414070/CustomerGroups)** on Tableau Public to see customer groups, the revenue bridge, the largest customers, and who to contact first.
 
-**Read the [one-page summary](report/one_page_summary.pdf) or the [full report](report/customer_revenue_forecast_report.pdf).**
+**See the [project page](https://pct1992-hub.github.io/customer-revenue-forecast/), or read the [one-page summary](report/one_page_summary.pdf) or the [full report](report/customer_revenue_forecast_report.pdf).**
 
 Next year's revenue plan comes to £9.35 million, 0.5% above last year. Existing customers bring in 68% of it. Growing 10% instead would take £883,000 more, or about 1,025 extra new customers on top of last year's 1,587.
 
@@ -51,7 +51,7 @@ The same workbook is in `dashboard/customer_health.twbx`, which opens in the fre
 - **[One-Page Summary](report/one_page_summary.pdf):** next year's revenue, how much is at risk, and what the plan depends on, written for a finance leader
 - **[Full Report](report/customer_revenue_forecast_report.pdf):** the plan, the tests of each method, recommendations, and limitations
 
-The full report also comes as a [web page](report/customer_revenue_forecast_report.html). GitHub shows its code, so download the file and open it in a browser.
+The full report is also a [web page](https://pct1992-hub.github.io/customer-revenue-forecast/report/customer_revenue_forecast_report.html).
 
 ## How It Works
 
@@ -79,6 +79,7 @@ The full report also comes as a [web page](report/customer_revenue_forecast_repo
 | `app/` | The Shiny app and its saved forecasts |
 | `dashboard/` | The Tableau workbook and the Python code that builds it |
 | `report/` | The full report (PDF and HTML), the one-page summary, and the Quarto files that build them |
+| `index.html` | The project page, built by `report/portfolio_page.R` |
 | `outputs/` | Result tables from each step |
 | `data/processed/` | Summary files for the dashboard, with new customer numbers |
 | `tests/` | Tests for the app, the dashboard, and the published files |
@@ -93,6 +94,7 @@ The raw orders aren't included. `data/raw/download_note.txt` says where to get t
 4. Build the dashboard with `Rscript code/export_dashboard_data.R`, then `python dashboard/build_workbook.py .`. The Python code needs `pandas` and `tableauhyperapi`.
 5. Run the tests with `Rscript tests/test_app.R` and `python tests/test_dashboard.py .`.
 6. Build the reports with `quarto render report/customer_revenue_forecast_report.qmd` and `quarto render report/one_page_summary.qmd`. The PDFs need LaTeX. Run `quarto install tinytex` once if it isn't installed.
+7. Build the project page with `Rscript report/portfolio_page.R`.
 
 The app, reports, and tests work without the raw data.
 
