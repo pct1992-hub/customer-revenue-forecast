@@ -6,7 +6,7 @@
 
 Next year's revenue plan comes to £9.35 million, 0.5% above last year. Existing customers bring in 68% of it. Growing 10% instead would take £883,000 more, or about 1,025 extra new customers on top of last year's 1,587.
 
-This project builds a revenue plan from the customer up, using two years of real orders from a UK online gift seller. It uses PostgreSQL, R, and Shiny. The plan covers December 2011 to November 2012.
+This project builds a revenue plan from the customer up, using two years of real orders from a UK online gift seller. It uses PostgreSQL, R, Shiny, and Tableau. The plan covers December 2011 to November 2012.
 
 ## Main Findings
 
@@ -29,6 +29,18 @@ Rows may differ from the total by a pound or two because of rounding.
 ## The App
 
 The Revenue Plan Builder lets you change retention, order size, large accounts, new customers, margins, and the target, and see a new plan. It also makes an Excel file with working formulas.
+
+## The Dashboard
+
+The Customer Health dashboard is a Tableau workbook with five pages:
+
+- **Customer Groups:** how much revenue each month's new customers kept bringing in
+- **Revenue Bridge:** what changed from one year to the next, by country and account size
+- **Concentration:** how much revenue depends on the largest customers
+- **Who to Contact:** customers with high past spending and a falling chance of ordering again
+- **Method and Limitations:** how the figures were made and what they can't show
+
+Open `dashboard/customer_health.twbx` in Tableau Public, which is free. Customer numbers in it are new ones, not the originals.
 
 ## How It Works
 
@@ -54,9 +66,10 @@ The Revenue Plan Builder lets you change retention, order size, large accounts, 
 | `sql/` | Numbered SQL files that load, check, and clean the data in PostgreSQL |
 | `code/` | R code for the forecasts, tests of each method, and the plan |
 | `app/` | The Shiny app and its saved forecasts |
+| `dashboard/` | The Tableau workbook and the Python code that builds it |
 | `outputs/` | Result tables from each step |
 | `data/processed/` | Summary files for the dashboard, with new customer numbers |
-| `tests/` | Tests for the app and the published files |
+| `tests/` | Tests for the app, the dashboard, and the published files |
 
 The raw orders aren't included. `data/raw/download_note.txt` says where to get them. Two result files are also left out because they list original customer or order numbers: `outputs/10_reversed_orders.csv` and `outputs/16_largest_customers.csv`. The SQL files rebuild them.
 
@@ -65,7 +78,8 @@ The raw orders aren't included. `data/raw/download_note.txt` says where to get t
 1. Download the data, then run `code/prepare_load_files.R` and the SQL files in order.
 2. Run `code/test_methods.R` for each forecast date, such as `Rscript code/test_methods.R 2010-12-01 12`. Then run `code/build_plan.R` and `code/export_app_data.R`.
 3. Start the app with `Rscript -e 'shiny::runApp("app")'`.
-4. Run the tests with `Rscript tests/test_app.R`.
+4. Build the dashboard with `Rscript code/export_dashboard_data.R`, then `python dashboard/build_workbook.py .`. The Python code needs `pandas` and `tableauhyperapi`.
+5. Run the tests with `Rscript tests/test_app.R` and `python tests/test_dashboard.py .`.
 
 The app and tests work without the raw data.
 

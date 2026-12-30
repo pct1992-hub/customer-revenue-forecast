@@ -1,0 +1,9 @@
+Year,Group,Customers,Revenue,Share of Customer Revenue,Share of All Revenue
+Year Before,Largest Customer,1,317523,0.039,0.035
+Year Before,Top 10 Customers,10,1333830,0.164,0.145
+Year Before,Top 1% of Customers,43,2301432,0.283,0.251
+Year Before,Top 10% of Customers,427,4824830,0.594,0.526
+Last Year,Largest Customer,1,266844,0.034,0.029
+Last Year,Top 10 Customers,10,1321366,0.167,0.142
+Last Year,Top 1% of Customers,44,2383255,0.302,0.256
+Last Year,Top 10% of Customers,432,4735480,0.599,0.509

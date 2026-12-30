@@ -1,0 +1,456 @@
+Country,Size Group,Step Order,Step,Customers,Starts At,Amount,"Known Revenue, Year Before"
+Australia,Large Account,1,Year Before,0,0,26144.4,26144.4
+Australia,Large Account,2,Lost Customers,0,26144.4,0,0
+Australia,Large Account,3,Spent Less,1,26144.4,-2272.23,0
+Australia,Large Account,4,Spent More,2,23872.17,106760.96,0
+Australia,Large Account,5,New Customers,0,130633.13,0,0
+Australia,Large Account,6,Other Changes,0,130633.13,0,0
+Australia,Large Account,7,Last Year,0,0,130633.13,0
+Australia,Small Account,1,Year Before,0,0,6342.24,6342.24
+Australia,Small Account,2,Lost Customers,6,6342.24,-2566.73,0
+Australia,Small Account,3,Spent Less,0,3775.51,0,0
+Australia,Small Account,4,Spent More,5,3775.51,3344.6,0
+Australia,Small Account,5,New Customers,1,7120.11,401.9,0
+Australia,Small Account,6,Other Changes,0,7522.01,0,0
+Australia,Small Account,7,Last Year,0,0,7522.01,0
+Austria,Small Account,1,Year Before,0,0,10838.66,10838.66
+Austria,Small Account,2,Lost Customers,2,10838.66,-2159.3,0
+Austria,Small Account,3,Spent Less,5,8679.36,-4342.03,0
+Austria,Small Account,4,Spent More,1,4337.33,991.23,0
+Austria,Small Account,5,New Customers,3,5328.56,2307.38,0
+Austria,Small Account,6,Other Changes,0,7635.94,0,0
+Austria,Small Account,7,Last Year,0,0,7635.94,0
+Bahrain,Small Account,1,Year Before,0,0,805.97,805.97
+Bahrain,Small Account,2,Lost Customers,0,805.97,0,0
+Bahrain,Small Account,3,Spent Less,2,805.97,-257.57,0
+Bahrain,Small Account,4,Spent More,0,548.4,0,0
+Bahrain,Small Account,5,New Customers,0,548.4,0,0
+Bahrain,Small Account,6,Other Changes,0,548.4,0,0
+Bahrain,Small Account,7,Last Year,0,0,548.4,0
+Belgium,Large Account,1,Year Before,0,0,4747.44,4747.44
+Belgium,Large Account,2,Lost Customers,0,4747.44,0,0
+Belgium,Large Account,3,Spent Less,1,4747.44,-2323.88,0
+Belgium,Large Account,4,Spent More,0,2423.56,0,0
+Belgium,Large Account,5,New Customers,4,2423.56,8480.6,0
+Belgium,Large Account,6,Other Changes,0,10904.16,0,0
+Belgium,Large Account,7,Last Year,0,0,10904.16,0
+Belgium,Small Account,1,Year Before,0,0,14788.8,14788.8
+Belgium,Small Account,2,Lost Customers,4,14788.8,-2873.77,0
+Belgium,Small Account,3,Spent Less,3,11915.03,-928.51,0
+Belgium,Small Account,4,Spent More,8,10986.52,6852.74,0
+Belgium,Small Account,5,New Customers,7,17839.26,5772.55,0
+Belgium,Small Account,6,Other Changes,0,23611.81,0,0
+Belgium,Small Account,7,Last Year,0,0,23611.81,0
+Brazil,Small Account,1,Year Before,0,0,268.27,268.27
+Brazil,Small Account,2,Lost Customers,1,268.27,-268.27,0
+Brazil,Small Account,3,Spent Less,0,0,0,0
+Brazil,Small Account,4,Spent More,0,0,0,0
+Brazil,Small Account,5,New Customers,1,0,1143.6,0
+Brazil,Small Account,6,Other Changes,0,1143.6,0,0
+Brazil,Small Account,7,Last Year,0,0,1143.6,0
+Canada,Small Account,1,Year Before,0,0,1216.66,1216.66
+Canada,Small Account,2,Lost Customers,1,1216.66,-1216.66,0
+Canada,Small Account,3,Spent Less,0,0,0,0
+Canada,Small Account,4,Spent More,0,0,0,0
+Canada,Small Account,5,New Customers,4,0,3115.44,0
+Canada,Small Account,6,Other Changes,0,3115.44,0,0
+Canada,Small Account,7,Last Year,0,0,3115.44,0
+Channel Islands,Large Account,1,Year Before,0,0,7988.44,7988.44
+Channel Islands,Large Account,2,Lost Customers,0,7988.44,0,0
+Channel Islands,Large Account,3,Spent Less,1,7988.44,-2178.53,0
+Channel Islands,Large Account,4,Spent More,1,5809.91,3856.38,0
+Channel Islands,Large Account,5,New Customers,0,9666.29,0,0
+Channel Islands,Large Account,6,Other Changes,0,9666.29,0,0
+Channel Islands,Large Account,7,Last Year,0,0,9666.29,0
+Channel Islands,Small Account,1,Year Before,0,0,13926.98,13926.98
+Channel Islands,Small Account,2,Lost Customers,4,13926.98,-6603.25,0
+Channel Islands,Small Account,3,Spent Less,2,7323.73,-1618.92,0
+Channel Islands,Small Account,4,Spent More,3,5704.81,2087.13,0
+Channel Islands,Small Account,5,New Customers,2,7791.94,2283.91,0
+Channel Islands,Small Account,6,Other Changes,0,10075.85,0,0
+Channel Islands,Small Account,7,Last Year,0,0,10075.85,0
+Cyprus,Large Account,1,Year Before,0,0,4756.29,4756.29
+Cyprus,Large Account,2,Lost Customers,0,4756.29,0,0
+Cyprus,Large Account,3,Spent Less,1,4756.29,-1826.04,0
+Cyprus,Large Account,4,Spent More,1,2930.25,3867.42,0
+Cyprus,Large Account,5,New Customers,0,6797.67,0,0
+Cyprus,Large Account,6,Other Changes,0,6797.67,0,0
+Cyprus,Large Account,7,Last Year,0,0,6797.67,0
+Cyprus,Small Account,1,Year Before,0,0,3581.69,3581.69
+Cyprus,Small Account,2,Lost Customers,3,3581.69,-2522.42,0
+Cyprus,Small Account,3,Spent Less,1,1059.27,-369.6,0
+Cyprus,Small Account,4,Spent More,1,689.67,2891.07,0
+Cyprus,Small Account,5,New Customers,2,3580.74,921.08,0
+Cyprus,Small Account,6,Other Changes,0,4501.82,0,0
+Cyprus,Small Account,7,Last Year,0,0,4501.82,0
+Czech Republic,Small Account,1,Year Before,0,0,0,0
+Czech Republic,Small Account,2,Lost Customers,0,0,0,0
+Czech Republic,Small Account,3,Spent Less,0,0,0,0
+Czech Republic,Small Account,4,Spent More,0,0,0,0
+Czech Republic,Small Account,5,New Customers,1,0,671.72,0
+Czech Republic,Small Account,6,Other Changes,0,671.72,0,0
+Czech Republic,Small Account,7,Last Year,0,0,671.72,0
+Denmark,Large Account,1,Year Before,0,0,38874.91,38874.91
+Denmark,Large Account,2,Lost Customers,1,38874.91,-30375.26,0
+Denmark,Large Account,3,Spent Less,0,8499.65,0,0
+Denmark,Large Account,4,Spent More,2,8499.65,2718.64,0
+Denmark,Large Account,5,New Customers,0,11218.29,0,0
+Denmark,Large Account,6,Other Changes,0,11218.29,0,0
+Denmark,Large Account,7,Last Year,0,0,11218.29,0
+Denmark,Small Account,1,Year Before,0,0,5497.14,5497.14
+Denmark,Small Account,2,Lost Customers,0,5497.14,0,0
+Denmark,Small Account,3,Spent Less,3,5497.14,-856.94,0
+Denmark,Small Account,4,Spent More,1,4640.2,489.29,0
+Denmark,Small Account,5,New Customers,2,5129.49,2276.52,0
+Denmark,Small Account,6,Other Changes,0,7406.01,0,0
+Denmark,Small Account,7,Last Year,0,0,7406.01,0
+European Community,Small Account,1,Year Before,0,0,0,0
+European Community,Small Account,2,Lost Customers,0,0,0,0
+European Community,Small Account,3,Spent Less,0,0,0,0
+European Community,Small Account,4,Spent More,0,0,0,0
+European Community,Small Account,5,New Customers,1,0,1150.75,0
+European Community,Small Account,6,Other Changes,0,1150.75,0,0
+European Community,Small Account,7,Last Year,0,0,1150.75,0
+Finland,Large Account,1,Year Before,0,0,2811.77,2811.77
+Finland,Large Account,2,Lost Customers,0,2811.77,0,0
+Finland,Large Account,3,Spent Less,1,2811.77,-2331.27,0
+Finland,Large Account,4,Spent More,0,480.5,0,0
+Finland,Large Account,5,New Customers,1,480.5,6366,0
+Finland,Large Account,6,Other Changes,0,6846.5,0,0
+Finland,Large Account,7,Last Year,0,0,6846.5,0
+Finland,Small Account,1,Year Before,0,0,3974.35,3974.35
+Finland,Small Account,2,Lost Customers,1,3974.35,-731.91,0
+Finland,Small Account,3,Spent Less,2,3242.44,-1466.86,0
+Finland,Small Account,4,Spent More,2,1775.58,3769.8,0
+Finland,Small Account,5,New Customers,5,5545.38,4840.98,0
+Finland,Small Account,6,Other Changes,0,10386.36,0,0
+Finland,Small Account,7,Last Year,0,0,10386.36,0
+France,Large Account,1,Year Before,0,0,87580.88,87580.88
+France,Large Account,2,Lost Customers,0,87580.88,0,0
+France,Large Account,3,Spent Less,5,87580.88,-11308.45,0
+France,Large Account,4,Spent More,10,76272.43,32312.12,0
+France,Large Account,5,New Customers,3,108584.55,6280.62,0
+France,Large Account,6,Other Changes,0,114865.17,0,0
+France,Large Account,7,Last Year,0,0,114865.17,0
+France,Small Account,1,Year Before,0,0,23168.4,23168.4
+France,Small Account,2,Lost Customers,6,23168.4,-2333.38,0
+France,Small Account,3,Spent Less,10,20835.02,-4594.93,0
+France,Small Account,4,Spent More,14,16240.09,15414.31,0
+France,Small Account,5,New Customers,44,31654.4,28553.99,0
+France,Small Account,6,Other Changes,0,60208.39,0,0
+France,Small Account,7,Last Year,0,0,60208.39,0
+Germany,Large Account,1,Year Before,0,0,120008.06,120008.06
+Germany,Large Account,2,Lost Customers,0,120008.06,0,0
+Germany,Large Account,3,Spent Less,14,120008.06,-37217.42,0
+Germany,Large Account,4,Spent More,7,82790.64,9393.9,0
+Germany,Large Account,5,New Customers,5,92184.54,15922.03,0
+Germany,Large Account,6,Other Changes,0,108106.57,0,0
+Germany,Large Account,7,Last Year,0,0,108106.57,0
+Germany,Small Account,1,Year Before,0,0,54218.67,54226.57
+Germany,Small Account,2,Lost Customers,12,54218.67,-9054.7,0
+Germany,Small Account,3,Spent Less,16,45163.97,-12495.56,0
+Germany,Small Account,4,Spent More,15,32668.41,17595.7,0
+Germany,Small Account,5,New Customers,36,50264.11,35593.02,0
+Germany,Small Account,6,Other Changes,0,85857.13,0,0
+Germany,Small Account,7,Last Year,0,0,85857.13,0
+Greece,Large Account,1,Year Before,0,0,10941.27,10941.27
+Greece,Large Account,2,Lost Customers,0,10941.27,0,0
+Greece,Large Account,3,Spent Less,2,10941.27,-7892.72,0
+Greece,Large Account,4,Spent More,0,3048.55,0,0
+Greece,Large Account,5,New Customers,0,3048.55,0,0
+Greece,Large Account,6,Other Changes,0,3048.55,0,0
+Greece,Large Account,7,Last Year,0,0,3048.55,0
+Greece,Small Account,1,Year Before,0,0,3293.7,3293.7
+Greece,Small Account,2,Lost Customers,1,3293.7,-3065.77,0
+Greece,Small Account,3,Spent Less,0,227.93,0,0
+Greece,Small Account,4,Spent More,1,227.93,603.05,0
+Greece,Small Account,5,New Customers,0,830.98,0,0
+Greece,Small Account,6,Other Changes,0,830.98,0,0
+Greece,Small Account,7,Last Year,0,0,830.98,0
+Iceland,Small Account,1,Year Before,0,0,611.53,611.53
+Iceland,Small Account,2,Lost Customers,0,611.53,0,0
+Iceland,Small Account,3,Spent Less,0,611.53,0,0
+Iceland,Small Account,4,Spent More,1,611.53,3473.65,0
+Iceland,Small Account,5,New Customers,0,4085.18,0,0
+Iceland,Small Account,6,Other Changes,0,4085.18,0,0
+Iceland,Small Account,7,Last Year,0,0,4085.18,0
+Ireland,Large Account,1,Year Before,0,0,320731.66,320731.66
+Ireland,Large Account,2,Lost Customers,0,320731.66,0,0
+Ireland,Large Account,3,Spent Less,3,320731.66,-80976.63,0
+Ireland,Large Account,4,Spent More,0,239755.03,0,0
+Ireland,Large Account,5,New Customers,0,239755.03,0,0
+Ireland,Large Account,6,Other Changes,0,239755.03,0,0
+Ireland,Large Account,7,Last Year,0,0,239755.03,0
+Israel,Small Account,1,Year Before,0,0,3199.4,3199.4
+Israel,Small Account,2,Lost Customers,1,3199.4,-1475.86,0
+Israel,Small Account,3,Spent Less,0,1723.54,0,0
+Israel,Small Account,4,Spent More,1,1723.54,258.87,0
+Israel,Small Account,5,New Customers,2,1982.41,5011.84,0
+Israel,Small Account,6,Other Changes,0,6994.25,0,0
+Israel,Small Account,7,Last Year,0,0,6994.25,0
+Italy,Large Account,1,Year Before,0,0,1654.29,1654.29
+Italy,Large Account,2,Lost Customers,0,1654.29,0,0
+Italy,Large Account,3,Spent Less,0,1654.29,0,0
+Italy,Large Account,4,Spent More,1,1654.29,1553.93,0
+Italy,Large Account,5,New Customers,1,3208.22,1705.99,0
+Italy,Large Account,6,Other Changes,0,4914.21,0,0
+Italy,Large Account,7,Last Year,0,0,4914.21,0
+Italy,Small Account,1,Year Before,0,0,10876.94,10876.94
+Italy,Small Account,2,Lost Customers,3,10876.94,-1816.54,0
+Italy,Small Account,3,Spent Less,4,9060.4,-3978.84,0
+Italy,Small Account,4,Spent More,3,5081.56,1517.14,0
+Italy,Small Account,5,New Customers,5,6598.7,3536.65,0
+Italy,Small Account,6,Other Changes,0,10135.35,0,0
+Italy,Small Account,7,Last Year,0,0,10135.35,0
+Japan,Large Account,1,Year Before,0,0,0,0
+Japan,Large Account,2,Lost Customers,0,0,0,0
+Japan,Large Account,3,Spent Less,0,0,0,0
+Japan,Large Account,4,Spent More,0,0,0,0
+Japan,Large Account,5,New Customers,1,0,21140.94,0
+Japan,Large Account,6,Other Changes,0,21140.94,0,0
+Japan,Large Account,7,Last Year,0,0,21140.94,0
+Japan,Small Account,1,Year Before,0,0,4326.98,4326.98
+Japan,Small Account,2,Lost Customers,2,4326.98,-754.34,0
+Japan,Small Account,3,Spent Less,1,3572.64,-278.55,0
+Japan,Small Account,4,Spent More,2,3294.09,7255.15,0
+Japan,Small Account,5,New Customers,4,10549.24,3846.54,0
+Japan,Small Account,6,Other Changes,0,14395.78,0,0
+Japan,Small Account,7,Last Year,0,0,14395.78,0
+Korea,Small Account,1,Year Before,0,0,949.82,949.82
+Korea,Small Account,2,Lost Customers,2,949.82,-949.82,0
+Korea,Small Account,3,Spent Less,0,0,0,0
+Korea,Small Account,4,Spent More,0,0,0,0
+Korea,Small Account,5,New Customers,0,0,0,0
+Korea,Small Account,6,Other Changes,0,0,0,0
+Korea,Small Account,7,Last Year,0,0,0,0
+Lebanon,Small Account,1,Year Before,0,0,0,0
+Lebanon,Small Account,2,Lost Customers,0,0,0,0
+Lebanon,Small Account,3,Spent Less,0,0,0,0
+Lebanon,Small Account,4,Spent More,0,0,0,0
+Lebanon,Small Account,5,New Customers,1,0,1693.88,0
+Lebanon,Small Account,6,Other Changes,0,1693.88,0,0
+Lebanon,Small Account,7,Last Year,0,0,1693.88,0
+Lithuania,Small Account,1,Year Before,0,0,3231.62,3231.62
+Lithuania,Small Account,2,Lost Customers,0,3231.62,0,0
+Lithuania,Small Account,3,Spent Less,1,3231.62,-1570.56,0
+Lithuania,Small Account,4,Spent More,0,1661.06,0,0
+Lithuania,Small Account,5,New Customers,0,1661.06,0,0
+Lithuania,Small Account,6,Other Changes,0,1661.06,0,0
+Lithuania,Small Account,7,Last Year,0,0,1661.06,0
+Malta,Small Account,1,Year Before,0,0,2686.75,2686.75
+Malta,Small Account,2,Lost Customers,0,2686.75,0,0
+Malta,Small Account,3,Spent Less,1,2686.75,-1781.25,0
+Malta,Small Account,4,Spent More,0,905.5,0,0
+Malta,Small Account,5,New Customers,1,905.5,1105.78,0
+Malta,Small Account,6,Other Changes,0,2011.28,0,0
+Malta,Small Account,7,Last Year,0,0,2011.28,0
+Netherlands,Large Account,1,Year Before,0,0,249426.14,249426.14
+Netherlands,Large Account,2,Lost Customers,1,249426.14,-1230.95,0
+Netherlands,Large Account,3,Spent Less,2,248195.19,-3151.12,0
+Netherlands,Large Account,4,Spent More,1,245044.07,23593.55,0
+Netherlands,Large Account,5,New Customers,0,268637.62,0,0
+Netherlands,Large Account,6,Other Changes,0,268637.62,0,0
+Netherlands,Large Account,7,Last Year,0,0,268637.62,0
+Netherlands,Small Account,1,Year Before,0,0,12016.73,12016.73
+Netherlands,Small Account,2,Lost Customers,12,12016.73,-9666.42,0
+Netherlands,Small Account,3,Spent Less,3,2350.31,-528.5,0
+Netherlands,Small Account,4,Spent More,3,1821.81,1085.69,0
+Netherlands,Small Account,5,New Customers,0,2907.5,0,0
+Netherlands,Small Account,6,Other Changes,0,2907.5,0,0
+Netherlands,Small Account,7,Last Year,0,0,2907.5,0
+Nigeria,Small Account,1,Year Before,0,0,112.57,112.57
+Nigeria,Small Account,2,Lost Customers,1,112.57,-112.57,0
+Nigeria,Small Account,3,Spent Less,0,0,0,0
+Nigeria,Small Account,4,Spent More,0,0,0,0
+Nigeria,Small Account,5,New Customers,0,0,0,0
+Nigeria,Small Account,6,Other Changes,0,0,0,0
+Nigeria,Small Account,7,Last Year,0,0,0,0
+No Customer Number,No Customer Number,1,Year Before,0,0,1063226.92,0
+No Customer Number,No Customer Number,2,Lost Customers,0,1063226.92,0,0
+No Customer Number,No Customer Number,3,Spent Less,0,1063226.92,0,0
+No Customer Number,No Customer Number,4,Spent More,0,1063226.92,0,0
+No Customer Number,No Customer Number,5,New Customers,0,1063226.92,0,0
+No Customer Number,No Customer Number,6,Other Changes,0,1063226.92,340487.77,0
+No Customer Number,No Customer Number,7,Last Year,0,0,1403714.69,0
+Norway,Large Account,1,Year Before,0,0,0,0
+Norway,Large Account,2,Lost Customers,0,0,0,0
+Norway,Large Account,3,Spent Less,0,0,0,0
+Norway,Large Account,4,Spent More,0,0,0,0
+Norway,Large Account,5,New Customers,2,0,8444.78,0
+Norway,Large Account,6,Other Changes,0,8444.78,0,0
+Norway,Large Account,7,Last Year,0,0,8444.78,0
+Norway,Small Account,1,Year Before,0,0,6120.72,6120.72
+Norway,Small Account,2,Lost Customers,2,6120.72,-2358.65,0
+Norway,Small Account,3,Spent Less,0,3762.07,0,0
+Norway,Small Account,4,Spent More,2,3762.07,8240.52,0
+Norway,Small Account,5,New Customers,6,12002.59,9099.89,0
+Norway,Small Account,6,Other Changes,0,21102.48,0,0
+Norway,Small Account,7,Last Year,0,0,21102.48,0
+Poland,Large Account,1,Year Before,0,0,2289.9,2289.9
+Poland,Large Account,2,Lost Customers,0,2289.9,0,0
+Poland,Large Account,3,Spent Less,0,2289.9,0,0
+Poland,Large Account,4,Spent More,1,2289.9,1578.8,0
+Poland,Large Account,5,New Customers,0,3868.7,0,0
+Poland,Large Account,6,Other Changes,0,3868.7,0,0
+Poland,Large Account,7,Last Year,0,0,3868.7,0
+Poland,Small Account,1,Year Before,0,0,696.89,696.89
+Poland,Small Account,2,Lost Customers,0,696.89,0,0
+Poland,Small Account,3,Spent Less,0,696.89,0,0
+Poland,Small Account,4,Spent More,1,696.89,610.09,0
+Poland,Small Account,5,New Customers,4,1306.98,1677.46,0
+Poland,Small Account,6,Other Changes,0,2984.44,0,0
+Poland,Small Account,7,Last Year,0,0,2984.44,0
+Portugal,Large Account,1,Year Before,0,0,8876.13,8876.13
+Portugal,Large Account,2,Lost Customers,0,8876.13,0,0
+Portugal,Large Account,3,Spent Less,2,8876.13,-4427.47,0
+Portugal,Large Account,4,Spent More,0,4448.66,0,0
+Portugal,Large Account,5,New Customers,1,4448.66,4184.2,0
+Portugal,Large Account,6,Other Changes,0,8632.86,0,0
+Portugal,Large Account,7,Last Year,0,0,8632.86,0
+Portugal,Small Account,1,Year Before,0,0,10604.8,10604.8
+Portugal,Small Account,2,Lost Customers,3,10604.8,-734.25,0
+Portugal,Small Account,3,Spent Less,7,9870.55,-2272.81,0
+Portugal,Small Account,4,Spent More,4,7597.74,4579.52,0
+Portugal,Small Account,5,New Customers,5,12177.26,3344.24,0
+Portugal,Small Account,6,Other Changes,0,15521.5,0,0
+Portugal,Small Account,7,Last Year,0,0,15521.5,0
+Saudi Arabia,Small Account,1,Year Before,0,0,0,0
+Saudi Arabia,Small Account,2,Lost Customers,0,0,0,0
+Saudi Arabia,Small Account,3,Spent Less,0,0,0,0
+Saudi Arabia,Small Account,4,Spent More,0,0,0,0
+Saudi Arabia,Small Account,5,New Customers,1,0,131.17,0
+Saudi Arabia,Small Account,6,Other Changes,0,131.17,0,0
+Saudi Arabia,Small Account,7,Last Year,0,0,131.17,0
+Singapore,Large Account,1,Year Before,0,0,4037.77,4037.77
+Singapore,Large Account,2,Lost Customers,0,4037.77,0,0
+Singapore,Large Account,3,Spent Less,0,4037.77,0,0
+Singapore,Large Account,4,Spent More,1,4037.77,5082.62,0
+Singapore,Large Account,5,New Customers,0,9120.39,0,0
+Singapore,Large Account,6,Other Changes,0,9120.39,0,0
+Singapore,Large Account,7,Last Year,0,0,9120.39,0
+South Africa,Small Account,1,Year Before,0,0,931.43,931.43
+South Africa,Small Account,2,Lost Customers,1,931.43,-931.43,0
+South Africa,Small Account,3,Spent Less,0,0,0,0
+South Africa,Small Account,4,Spent More,0,0,0,0
+South Africa,Small Account,5,New Customers,1,0,1002.31,0
+South Africa,Small Account,6,Other Changes,0,1002.31,0,0
+South Africa,Small Account,7,Last Year,0,0,1002.31,0
+Spain,Large Account,1,Year Before,0,0,14827.68,14827.68
+Spain,Large Account,2,Lost Customers,0,14827.68,0,0
+Spain,Large Account,3,Spent Less,2,14827.68,-2403.42,0
+Spain,Large Account,4,Spent More,2,12424.26,6126.48,0
+Spain,Large Account,5,New Customers,2,18550.74,6063,0
+Spain,Large Account,6,Other Changes,0,24613.74,0,0
+Spain,Large Account,7,Last Year,0,0,24613.74,0
+Spain,Small Account,1,Year Before,0,0,21293.68,21293.68
+Spain,Small Account,2,Lost Customers,7,21293.68,-3387.59,0
+Spain,Small Account,3,Spent Less,4,17906.09,-4635.88,0
+Spain,Small Account,4,Spent More,6,13270.21,7519,0
+Spain,Small Account,5,New Customers,12,20789.21,7450.42,0
+Spain,Small Account,6,Other Changes,0,28239.63,0,0
+Spain,Small Account,7,Last Year,0,0,28239.63,0
+Sweden,Large Account,1,Year Before,0,0,38871.42,38871.42
+Sweden,Large Account,2,Lost Customers,1,38871.42,-21941.72,0
+Sweden,Large Account,3,Spent Less,1,16929.7,-150.31,0
+Sweden,Large Account,4,Spent More,1,16779.39,14487.82,0
+Sweden,Large Account,5,New Customers,0,31267.21,0,0
+Sweden,Large Account,6,Other Changes,0,31267.21,0,0
+Sweden,Large Account,7,Last Year,0,0,31267.21,0
+Sweden,Small Account,1,Year Before,0,0,10056.74,10056.74
+Sweden,Small Account,2,Lost Customers,10,10056.74,-7022.47,0
+Sweden,Small Account,3,Spent Less,2,3034.27,-625.24,0
+Sweden,Small Account,4,Spent More,1,2409.03,341.89,0
+Sweden,Small Account,5,New Customers,3,2750.92,1158.78,0
+Sweden,Small Account,6,Other Changes,0,3909.7,0,0
+Sweden,Small Account,7,Last Year,0,0,3909.7,0
+Switzerland,Large Account,1,Year Before,0,0,2369.5,2369.5
+Switzerland,Large Account,2,Lost Customers,0,2369.5,0,0
+Switzerland,Large Account,3,Spent Less,0,2369.5,0,0
+Switzerland,Large Account,4,Spent More,1,2369.5,598.25,0
+Switzerland,Large Account,5,New Customers,1,2967.75,3522.88,0
+Switzerland,Large Account,6,Other Changes,0,6490.63,0,0
+Switzerland,Large Account,7,Last Year,0,0,6490.63,0
+Switzerland,Small Account,1,Year Before,0,0,36473.17,36473.17
+Switzerland,Small Account,2,Lost Customers,1,36473.17,-383.15,0
+Switzerland,Small Account,3,Spent Less,6,36090.02,-7359.58,0
+Switzerland,Small Account,4,Spent More,5,28730.44,9397.69,0
+Switzerland,Small Account,5,New Customers,7,38128.13,7139.63,0
+Switzerland,Small Account,6,Other Changes,0,45267.76,0,0
+Switzerland,Small Account,7,Last Year,0,0,45267.76,0
+Thailand,Small Account,1,Year Before,0,0,3070.54,3070.54
+Thailand,Small Account,2,Lost Customers,1,3070.54,-3070.54,0
+Thailand,Small Account,3,Spent Less,0,0,0,0
+Thailand,Small Account,4,Spent More,0,0,0,0
+Thailand,Small Account,5,New Customers,0,0,0,0
+Thailand,Small Account,6,Other Changes,0,0,0,0
+Thailand,Small Account,7,Last Year,0,0,0,0
+United Arab Emirates,Large Account,1,Year Before,0,0,3791.18,3791.18
+United Arab Emirates,Large Account,2,Lost Customers,0,3791.18,0,0
+United Arab Emirates,Large Account,3,Spent Less,1,3791.18,-2901.94,0
+United Arab Emirates,Large Account,4,Spent More,0,889.24,0,0
+United Arab Emirates,Large Account,5,New Customers,0,889.24,0,0
+United Arab Emirates,Large Account,6,Other Changes,0,889.24,0,0
+United Arab Emirates,Large Account,7,Last Year,0,0,889.24,0
+United Arab Emirates,Small Account,1,Year Before,0,0,3110.25,3110.25
+United Arab Emirates,Small Account,2,Lost Customers,2,3110.25,-1664.56,0
+United Arab Emirates,Small Account,3,Spent Less,1,1445.69,-470.15,0
+United Arab Emirates,Small Account,4,Spent More,0,975.54,0,0
+United Arab Emirates,Small Account,5,New Customers,0,975.54,0,0
+United Arab Emirates,Small Account,6,Other Changes,0,975.54,0,0
+United Arab Emirates,Small Account,7,Last Year,0,0,975.54,0
+United Kingdom,Credits Only,1,Year Before,0,0,-1404.88,0
+United Kingdom,Credits Only,2,Lost Customers,0,-1404.88,0,0
+United Kingdom,Credits Only,3,Spent Less,0,-1404.88,0,0
+United Kingdom,Credits Only,4,Spent More,0,-1404.88,0,0
+United Kingdom,Credits Only,5,New Customers,0,-1404.88,0,0
+United Kingdom,Credits Only,6,Other Changes,23,-1404.88,1403.63,0
+United Kingdom,Credits Only,7,Last Year,0,0,-1.25,0
+United Kingdom,Large Account,1,Year Before,0,0,4488742.54,4488742.54
+United Kingdom,Large Account,2,Lost Customers,72,4488742.54,-213803.81,0
+United Kingdom,Large Account,3,Spent Less,484,4274938.73,-1311467.77,0
+United Kingdom,Large Account,4,Spent More,205,2963470.95,550027.89,0
+United Kingdom,Large Account,5,New Customers,107,3513498.84,411785.55,0
+United Kingdom,Large Account,6,Other Changes,0,3925284.39,0,0
+United Kingdom,Large Account,7,Last Year,0,0,3925284.39,0
+United Kingdom,Small Account,1,Year Before,0,0,2397201.87,2397602.04
+United Kingdom,Small Account,2,Lost Customers,1360,2397201.87,-688931.75,0
+United Kingdom,Small Account,3,Spent Less,994,1708270.11,-538761.27,0
+United Kingdom,Small Account,4,Spent More,797,1169508.84,647805.93,0
+United Kingdom,Small Account,5,New Customers,1294,1817314.77,737861.99,0
+United Kingdom,Small Account,6,Other Changes,0,2555176.76,0,0
+United Kingdom,Small Account,7,Last Year,0,0,2555176.76,0
+United States,Large Account,1,Year Before,0,0,1570.68,1570.68
+United States,Large Account,2,Lost Customers,1,1570.68,-1570.68,0
+United States,Large Account,3,Spent Less,0,0,0,0
+United States,Large Account,4,Spent More,0,0,0,0
+United States,Large Account,5,New Customers,0,0,0,0
+United States,Large Account,6,Other Changes,0,0,0,0
+United States,Large Account,7,Last Year,0,0,0,0
+United States,Small Account,1,Year Before,0,0,2538.09,2538.09
+United States,Small Account,2,Lost Customers,3,2538.09,-596.07,0
+United States,Small Account,3,Spent Less,1,1942.02,-1558.07,0
+United States,Small Account,4,Spent More,0,383.95,0,0
+United States,Small Account,5,New Customers,2,383.95,731.69,0
+United States,Small Account,6,Other Changes,0,1115.64,0,0
+United States,Small Account,7,Last Year,0,0,1115.64,0
+Unspecified,Large Account,1,Year Before,0,0,4580.33,4580.33
+Unspecified,Large Account,2,Lost Customers,0,4580.33,0,0
+Unspecified,Large Account,3,Spent Less,1,4580.33,-3541.87,0
+Unspecified,Large Account,4,Spent More,0,1038.46,0,0
+Unspecified,Large Account,5,New Customers,0,1038.46,0,0
+Unspecified,Large Account,6,Other Changes,0,1038.46,0,0
+Unspecified,Large Account,7,Last Year,0,0,1038.46,0
+Unspecified,Small Account,1,Year Before,0,0,1356.05,1356.05
+Unspecified,Small Account,2,Lost Customers,2,1356.05,-512.88,0
+Unspecified,Small Account,3,Spent Less,1,843.17,-312.99,0
+Unspecified,Small Account,4,Spent More,0,530.18,0,0
+Unspecified,Small Account,5,New Customers,2,530.18,1098.43,0
+Unspecified,Small Account,6,Other Changes,0,1628.61,0,0
+Unspecified,Small Account,7,Last Year,0,0,1628.61,0
+West Indies,Small Account,1,Year Before,0,0,536.41,536.41
+West Indies,Small Account,2,Lost Customers,1,536.41,-536.41,0
+West Indies,Small Account,3,Spent Less,0,0,0,0
+West Indies,Small Account,4,Spent More,0,0,0,0
+West Indies,Small Account,5,New Customers,0,0,0,0
+West Indies,Small Account,6,Other Changes,0,0,0,0
+West Indies,Small Account,7,Last Year,0,0,0,0
